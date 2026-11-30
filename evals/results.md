@@ -5,32 +5,34 @@ Dataset: 100 synthetic GST invoices. Reference date: 2026-11-17.
 
 ## Summary
 
-| Model | Provider | Invoices | Errors | All fields right | Right decision | Problems caught | False alarms | Avg time | Avg tokens |
-|---|---|---|---|---|---|---|---|---|---|
-| llama3.2:3b | ollama | 10 | 0 | 10% | 30% | 3/3 | 6/7 | 69.4s | 817 |
-| openai/gpt-oss-120b | groq | 100 | 0 | 100% | 100% | 30/30 | 0/70 | 2.5s | 1466 |
-| openai/gpt-oss-20b | groq | 100 | 0 | 100% | 100% | 30/30 | 0/70 | 1.2s | 1371 |
+| Model | Prompt | Provider | Invoices | Errors | All fields right | Right decision | Problems caught | False alarms | Avg time | Avg tokens |
+|---|---|---|---|---|---|---|---|---|---|---|
+| llama3.2:3b | v1 | ollama | 10 | 0 | 10% | 30% | 3/3 | 6/7 | 69.4s | 817 |
+| llama3.2:3b | v2 | ollama | 10 | 0 | 80% | 80% | 3/3 | 2/7 | 35.4s | 716 |
+| openai/gpt-oss-120b | v1 | groq | 100 | 0 | 100% | 100% | 30/30 | 0/70 | 2.5s | 1466 |
+| openai/gpt-oss-20b | v1 | groq | 100 | 0 | 100% | 100% | 30/30 | 0/70 | 1.2s | 1371 |
+| openai/gpt-oss-20b | v2 | groq | 10 | 0 | 100% | 100% | 3/3 | 0/7 | 1.3s | 1433 |
 
 ## Accuracy per field
 
-| Field | llama3.2:3b | openai/gpt-oss-120b | openai/gpt-oss-20b |
-|---|---|---|---|
-| invoice_number | 100% | 100% | 100% |
-| invoice_date | 100% | 100% | 100% |
-| due_date | 100% | 100% | 100% |
-| vendor_name | 100% | 100% | 100% |
-| vendor_gstin | 100% | 100% | 100% |
-| vendor_state | 100% | 100% | 100% |
-| buyer_name | 100% | 100% | 100% |
-| buyer_gstin | 100% | 100% | 100% |
-| place_of_supply | 100% | 100% | 100% |
-| bank_account | 100% | 100% | 100% |
-| taxable_value | 100% | 100% | 100% |
-| cgst | 100% | 100% | 100% |
-| sgst | 100% | 100% | 100% |
-| igst | 100% | 100% | 100% |
-| total | 100% | 100% | 100% |
-| line_items | 10% | 100% | 100% |
+| Field | llama3.2:3b (v1) | llama3.2:3b (v2) | openai/gpt-oss-120b (v1) | openai/gpt-oss-20b (v1) | openai/gpt-oss-20b (v2) |
+|---|---|---|---|---|---|
+| invoice_number | 100% | 100% | 100% | 100% | 100% |
+| invoice_date | 100% | 100% | 100% | 100% | 100% |
+| due_date | 100% | 100% | 100% | 100% | 100% |
+| vendor_name | 100% | 100% | 100% | 100% | 100% |
+| vendor_gstin | 100% | 100% | 100% | 100% | 100% |
+| vendor_state | 100% | 100% | 100% | 100% | 100% |
+| buyer_name | 100% | 100% | 100% | 100% | 100% |
+| buyer_gstin | 100% | 100% | 100% | 100% | 100% |
+| place_of_supply | 100% | 100% | 100% | 100% | 100% |
+| bank_account | 100% | 100% | 100% | 100% | 100% |
+| taxable_value | 100% | 100% | 100% | 100% | 100% |
+| cgst | 100% | 100% | 100% | 100% | 100% |
+| sgst | 100% | 100% | 100% | 100% | 100% |
+| igst | 100% | 100% | 100% | 100% | 100% |
+| total | 100% | 100% | 100% | 100% | 100% |
+| line_items | 10% | 80% | 100% | 100% | 100% |
 
 ## How to read this
 
@@ -40,3 +42,5 @@ Dataset: 100 synthetic GST invoices. Reference date: 2026-11-17.
 - **Problems caught**: planted problems where that problem's rule fired.
 - **False alarms**: clean invoices that were not approved.
 - Errors (the model's answer did not fit the schema) count as wrong.
+- **Prompt**: the system prompt version (see `PROMPTS` in extraction.py).
+- Rows with fewer invoices are a sample (the first N invoices).

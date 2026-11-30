@@ -45,3 +45,13 @@
 - Mistake made and fixed: llama-3.1-8b-instant was removed from Groq; the
   first harness version counted "model not found" as 100 model errors.
 - Lesson: a perfect score usually means the test is too easy.
+
+## 2026-11-30 - Phase 4.1: Prompt v2
+
+- Added prompt versions and a `--prompt` option; moved old cache to `v1/`.
+- Prompt v2 adds one sentence: summary lines are not line items.
+- llama3.2:3b (10 invoices): 10% to 80% fully right, 30% to 80% right
+  decisions. gpt-oss-20b (10 invoices): still 0 mistakes.
+- Still wrong: INV-0004 and INV-0010 (single-item invoices) got 5 extra rows.
+- Lesson: keep the old prompt and its results, then measure the new one on
+  the same invoices. One sentence fixed most of it, but not all.

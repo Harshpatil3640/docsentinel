@@ -9,12 +9,12 @@ approve / review / reject decision come out right?
   (seed 42). 70 clean, 30 with one planted problem (9 kinds).
 - **Ground truth:** `data/labels.jsonl` (the values used to draw each PDF).
 - **Same prompt and schema for every model** (`src/docsentinel/extraction.py`),
-  temperature 0.
+  temperature 0. Each prompt version (`PROMPTS`) is scored on its own row.
 - **Reference date:** 2026-11-17, so date rules give the same answer every run.
-- **Code:** `evals/run_evals.py`. Every answer is cached in `evals/cache/`,
-  so runs can resume after rate limits.
+- **Code:** `evals/run_evals.py`. Every answer is cached in
+  `evals/cache/<model>/<prompt>/`, so runs can resume after rate limits.
 
-## Results
+## Results (prompt v1)
 
 | Model | Where | Invoices | All fields right | Right decision | Problems caught | False alarms | Avg time |
 |---|---|---|---|---|---|---|---|
@@ -55,16 +55,68 @@ Full per-field table: [`evals/results.md`](../evals/results.md).
 - Token counts are not comparable between Groq and Ollama (different
   tokenizers; gpt-oss also uses reasoning tokens).
 
+## Prompt v2 (v0.4.1)
+
+Prompt v2 = v1 + one general sentence: `line_items` holds only the product
+or service rows; summary lines (Taxable Value, CGST, SGST, IGST, Total) are
+invoice totals, not line items. Both texts are in `PROMPTS` in
+`src/docsentinel/extraction.py`.
+
+### llama3.2:3b, first 10 invoices, before and after
+
+| | v1 | v2 |
+|---|---|---|
+| All fields right | 10% (1/10) | 80% (8/10) |
+| line_items right | 10% | 80% |
+| Right decision | 30% | 80% |
+| Problems caught | 3/3 | 3/3 |
+| False alarms | 6/7 | 2/7 |
+| Avg time | 69.4 s | 35.4 s |
+
+- Every header and total field stayed at 100%.
+- The time drop is not a controlled result. The model writes fewer rows, but
+  laptop load also differs between runs. Do not read it as "v2 is 2x faster".
+
+### Sanity check: gpt-oss-20b with v2
+
+- First 10 invoices: 100% all fields right, 100% right decision, 3/3 caught,
+  0/7 false alarms. `diff` shows 0 mistakes. v2 did not hurt it here.
+- Only 10 invoices, to save Groq free-tier tokens. The 100-invoice v2 run is
+  not done yet.
+
+### What still goes wrong
+
+- INV-0004 and INV-0010: llama3.2:3b still added the same 5 summary rows
+  (6 rows instead of 1).
+- Both have a single line item. The other two single-item invoices in the
+  sample (INV-0002, INV-0008) came out right.
+- The rules still failed safe: both clean invoices were rejected (line-item
+  maths broke), not wrongly approved.
+
+### Decision
+
+- Default prompt is now **v2** (`PROMPT_VERSION`). See D10 in DECISIONS.md.
+
+### Limits
+
+- One template and a 10-invoice sample. This shows only that the prompt fixes
+  this specific layout problem for this model, not that v2 is better in
+  general.
+- 10 invoices is a small sample: 8/10 vs 1/10 is a clear change, but the exact
+  percentages are rough.
+
 ## Next steps
 
-- Prompt fix for summary lines, measured before and after on llama3.2:3b.
+- Run gpt-oss-20b and 120b with v2 on all 100 invoices when tokens allow.
 - A harder test set: more layouts, scanned PDFs, missing fields, and
   prompt-injection text inside invoices (Phase 6).
 
 ## Reproduce
 
-    uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-120b --delay 12
-    uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-20b --delay 12
-    uv run python evals/run_evals.py run --provider ollama --model llama3.2:3b --limit 10
+    uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-120b --prompt v1 --delay 12
+    uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-20b --prompt v1 --delay 12
+    uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-20b --prompt v2 --limit 10 --delay 12
+    uv run python evals/run_evals.py run --provider ollama --model llama3.2:3b --prompt v1 --limit 10
+    uv run python evals/run_evals.py run --provider ollama --model llama3.2:3b --prompt v2 --limit 10
     uv run python evals/run_evals.py report
-    uv run python evals/run_evals.py diff --model llama3.2:3b
+    uv run python evals/run_evals.py diff --model llama3.2:3b --prompt v2
