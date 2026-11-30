@@ -34,3 +34,14 @@
 - How I fixed it: the generator copied a broken invoice as a duplicate, so duplicates now copy only clean ones; created the missing test file
 - What I learned: tests catch bugs in data, not only code; rules give exact, repeatable decisions; CI runs every test on every push
 - Next: Phase 4, measure extraction accuracy on all 100 invoices
+
+
+## 2026-11-30 - Phase 4: Evaluation v1
+
+- Built the evaluation harness (run / report / diff) with caching.
+- gpt-oss-120b and 20b: 100% on all 100 invoices. 20b is 2x faster.
+- llama3.2:3b (10-invoice sample): adds the 5 summary lines as table rows.
+  The rules caught it, so no wrong approvals.
+- Mistake made and fixed: llama-3.1-8b-instant was removed from Groq; the
+  first harness version counted "model not found" as 100 model errors.
+- Lesson: a perfect score usually means the test is too easy.
