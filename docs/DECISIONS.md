@@ -22,3 +22,21 @@ Money checks (tax math, totals, GSTIN checksums) are exact and must give the sam
 
 ## D7: Two severities: reject and review
 Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals and unclear cases (unknown vendor, changed bank account) go to a human, because they may be legitimate.
+
+## D8 - Keep gpt-oss-120b as the default model (2026-11-30)
+
+- **Context:** In Evaluation v1, gpt-oss-20b matched 120b (100%) and was twice
+  as fast.
+- **Decision:** Keep 120b for now.
+- **Why:** The test set is one clean template and every strong model passes it,
+  so it cannot show a difference. Switching on that evidence would be a guess.
+- **Revisit:** after a harder test set exists.
+
+## D9 - Stop evaluation runs on setup errors (2026-11-30)
+
+- **Context:** A run with a model name that no longer exists recorded 100
+  "errors", which looked like a model scoring 0%.
+- **Decision:** Only real model mistakes (answer does not fit the schema) are
+  recorded. Anything else stops the run with a clear message.
+- **Why:** A wrong model name is not a model result. Publishing it would be a
+  false claim.

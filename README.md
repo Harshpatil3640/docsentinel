@@ -23,6 +23,24 @@ Python 3.12 · uv · LangGraph · Groq and Ollama · pdfplumber · SQLite · pyt
 
 Coming in v0.4.
 
+
+## Results (Evaluation v1)
+
+100 synthetic GST invoices, same prompt for every model.
+
+| Model | All fields right | Right decision | Avg time |
+|---|---|---|---|
+| gpt-oss-120b (Groq) | 100% | 100% | 2.5 s |
+| gpt-oss-20b (Groq) | 100% | 100% | 1.2 s |
+| llama3.2:3b (local, 10-invoice sample) | 10% | 30% | 69 s |
+
+- The small local model reads fields well but adds the totals block as extra
+  table rows. The rules then flag those invoices for review instead of
+  approving them (it fails safe).
+- The test uses one clean template, so 100% here is not a real-world claim.
+
+Details: [docs/EVALUATION.md](docs/EVALUATION.md)
+
 ## License
 
 MIT
