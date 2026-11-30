@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.4.1 (2026-11-30) - Prompt v2
+
+### Added
+
+- Prompt versions: `PROMPTS` (`v1`, `v2`) and `PROMPT_VERSION` in
+  `src/docsentinel/extraction.py`; optional `prompt_version` argument.
+- `--prompt` option for `run` and `diff` in `evals/run_evals.py`.
+- Report scores each (model, prompt) pair on its own row.
+- 3 tests for prompt versions and the cache path (35 total).
+
+### Changed
+
+- Default prompt is now `v2` (D10).
+- Cache layout is now `evals/cache/<model>/<prompt>/` (old results moved to `v1/`).
+
+### Fixed
+
+- llama3.2:3b no longer reads the summary lines as line items on most
+  invoices: 10% to 80% fully right on a 10-invoice sample.
+
 ## v0.4 (2026-11-30) - Evaluation v1
 
 ### Added

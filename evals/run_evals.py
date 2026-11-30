@@ -1,12 +1,15 @@
 """Measure how well each model extracts the 100 test invoices.
 
   uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-120b
-  uv run python evals/run_evals.py run --provider ollama --model llama3.2:3b
+  uv run python evals/run_evals.py run --provider ollama --model llama3.2:3b \
+      --prompt v2 --limit 10
   uv run python evals/run_evals.py report
+  uv run python evals/run_evals.py diff --model llama3.2:3b --prompt v2
 
-`run` saves one JSON file per invoice in evals/cache/<model>/, so a run that
-stops (rate limit, Ctrl+C) continues where it left off. `report` reads the
-cache and writes evals/results.md. No LLM is called by `report`.
+`run` saves one JSON file per invoice in evals/cache/<model>/<prompt>/, so a
+run that stops (rate limit, Ctrl+C) continues where it left off. `report`
+reads the cache, scores every (model, prompt version) pair and writes
+evals/results.md. No LLM is called by `report` or `diff`.
 """
 
 import argparse
@@ -23,6 +26,7 @@ from docsentinel.evaluation import (
     compare_line,
     decisions_for,
 )
+from docsentinel.extraction import PROMPT_VERSION, PROMPTS
 from docsentinel.rules import load_vendors
 
 DATA = Path("data")
@@ -37,7 +41,8 @@ MODEL_MISTAKES = (
     "OutputParserException",
 )
 HEADER = (
-    "| Model | Provider | Invoices | Errors | All fields right | Right decision "
+    "| Model | Prompt | Provider | Invoices | Errors | All fields right "
+    "| Right decision "
     "| Problems caught | False alarms | Avg time | Avg tokens |"
 )
 
@@ -51,8 +56,12 @@ def slug(model: str) -> str:
     return re.sub(r"[^A-Za-z0-9.-]+", "_", model)
 
 
-def cache_file(model: str, label: dict) -> Path:
-    return CACHE / slug(model) / (Path(label["file"]).stem + ".json")
+def cache_dir(model: str, prompt: str) -> Path:
+    return CACHE / slug(model) / prompt
+
+
+def cache_file(model: str, prompt: str, label: dict) -> Path:
+    return cache_dir(model, prompt) / (Path(label["file"]).stem + ".json")
 
 
 def wait_seconds(error: Exception) -> float | None:
@@ -71,7 +80,7 @@ def wait_seconds(error: Exception) -> float | None:
     return int(found.group(1) or 0) * 60 + float(found.group(2)) + 1
 
 
-def extract_one(pdf: Path, llm) -> dict:
+def extract_one(pdf: Path, llm, prompt: str) -> dict:
     """Extract one invoice and return what we store in the cache.
 
     A wrong answer from the model is recorded as an error. Any other failure
@@ -85,7 +94,7 @@ def extract_one(pdf: Path, llm) -> dict:
     for _attempt in range(6):
         start = time.perf_counter()
         try:
-            invoice, tokens = extract_invoice_with_usage(text, llm)
+            invoice, tokens = extract_invoice_with_usage(text, llm, prompt)
             return {
                 "fields": invoice.model_dump(),
                 "error": None,
@@ -115,19 +124,21 @@ def extract_one(pdf: Path, llm) -> dict:
     raise SystemExit("Still rate-limited after 6 tries. Run the command again later.")
 
 
-def run(provider: str, model: str, limit: int | None, delay: float) -> None:
+def run(
+    provider: str, model: str, prompt: str, limit: int | None, delay: float
+) -> None:
     from docsentinel.llm import get_llm
 
     llm = get_llm(provider, model)
     labels = load_labels()[:limit]
     done = 0
     for i, label in enumerate(labels, 1):
-        out = cache_file(model, label)
+        out = cache_file(model, prompt, label)
         if out.exists():
             continue
         print(f"[{i:3}/{len(labels)}] {out.stem} working...", flush=True)
-        record = extract_one(DATA / label["file"], llm)
-        record.update(provider=provider, model=model)
+        record = extract_one(DATA / label["file"], llm, prompt)
+        record.update(provider=provider, model=model, prompt_version=prompt)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(record, indent=2), encoding="utf-8")
         done += 1
@@ -136,7 +147,7 @@ def run(provider: str, model: str, limit: int | None, delay: float) -> None:
         print(f"          {status} {record['seconds']}s {tokens} tokens", flush=True)
         if delay:
             time.sleep(delay)
-    print(f"Done. {done} new invoices extracted with {model}.")
+    print(f"Done. {done} new invoices extracted with {model} (prompt {prompt}).")
 
 
 def pct(part: int, whole: int) -> str:
@@ -179,6 +190,7 @@ def score_model(model_dir: Path, labels: list[dict], vendors: dict) -> dict | No
     n = len(done)
     return {
         "model": first["model"],
+        "prompt": model_dir.name,  # the folder is the prompt version
         "provider": first["provider"],
         "done": n,
         "errors": n - len(ok),
@@ -201,7 +213,7 @@ def report() -> None:
     vendors = load_vendors(DATA / "vendors.csv")
     scores = [
         s
-        for d in sorted(CACHE.glob("*"))
+        for d in sorted(CACHE.glob("*/*"))
         if d.is_dir() and (s := score_model(d, labels, vendors))
     ]
     if not scores:
@@ -216,11 +228,12 @@ def report() -> None:
         "## Summary",
         "",
         HEADER,
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for s in scores:
         lines.append(
-            f"| {s['model']} | {s['provider']} | {s['done']} | {s['errors']} "
+            f"| {s['model']} | {s['prompt']} | {s['provider']} | {s['done']} "
+            f"| {s['errors']} "
             f"| {pct(s['exact'], s['done'])} | {pct(s['right_decision'], s['done'])} "
             f"| {s['caught']}/{s['bad']} | {s['false_alarms']}/{s['clean']} "
             f"| {s['seconds']:.1f}s | {s['tokens']:.0f} |"
@@ -229,7 +242,9 @@ def report() -> None:
         "",
         "## Accuracy per field",
         "",
-        "| Field | " + " | ".join(s["model"] for s in scores) + " |",
+        "| Field | "
+        + " | ".join(f"{s['model']} ({s['prompt']})" for s in scores)
+        + " |",
         "|---|" + "---|" * len(scores),
     ]
     for name in ALL_FIELDS:
@@ -245,6 +260,8 @@ def report() -> None:
         "- **Problems caught**: planted problems where that problem's rule fired.",
         "- **False alarms**: clean invoices that were not approved.",
         "- Errors (the model's answer did not fit the schema) count as wrong.",
+        "- **Prompt**: the system prompt version (see `PROMPTS` in extraction.py).",
+        "- Rows with fewer invoices are a sample (the first N invoices).",
         "",
     ]
     RESULTS.write_text("\n".join(lines), encoding="utf-8")
@@ -252,9 +269,9 @@ def report() -> None:
     print(f"Saved {RESULTS}")
 
 
-def diff(model: str) -> None:
-    """Print what a model got wrong, invoice by invoice."""
-    folder = CACHE / slug(model)
+def diff(model: str, prompt: str) -> None:
+    """Print what a model got wrong with one prompt, invoice by invoice."""
+    folder = cache_dir(model, prompt)
     if not folder.is_dir():
         sys.exit(f"No cached results for {model} in {folder}.")
     wrong_count = 0
@@ -296,15 +313,17 @@ def main() -> None:
     run_cmd.add_argument("--model", required=True)
     run_cmd.add_argument("--limit", type=int, help="only the first N invoices")
     run_cmd.add_argument("--delay", type=float, default=0, help="seconds between calls")
+    run_cmd.add_argument("--prompt", choices=list(PROMPTS), default=PROMPT_VERSION)
     commands.add_parser("report", help="score the cached results")
     diff_cmd = commands.add_parser("diff", help="show what one model got wrong")
     diff_cmd.add_argument("--model", required=True)
+    diff_cmd.add_argument("--prompt", choices=list(PROMPTS), default="v1")
     args = parser.parse_args()
 
     if args.command == "run":
-        run(args.provider, args.model, args.limit, args.delay)
+        run(args.provider, args.model, args.prompt, args.limit, args.delay)
     elif args.command == "diff":
-        diff(args.model)
+        diff(args.model, args.prompt)
     else:
         report()
 

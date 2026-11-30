@@ -40,3 +40,15 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
   recorded. Anything else stops the run with a clear message.
 - **Why:** A wrong model name is not a model result. Publishing it would be a
   false claim.
+
+## D10 - Default prompt version is v2 (2026-11-30)
+
+- **Context:** With prompt v1, llama3.2:3b added the 5 summary lines as line
+  items in 9 of 10 invoices.
+- **Decision:** Make prompt v2 the default (`PROMPT_VERSION = "v2"`). Keep v1
+  in `PROMPTS` so old results stay comparable.
+- **Why:** On the same 10 invoices, llama3.2:3b went from 1/10 to 8/10 fully
+  right and from 3/10 to 8/10 right decisions. gpt-oss-20b with v2 had 0
+  mistakes on 10 invoices.
+- **Revisit:** after the 100-invoice v2 runs for gpt-oss, or when a new
+  invoice layout is added to the test set.
