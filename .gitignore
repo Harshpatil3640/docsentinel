@@ -17,4 +17,3 @@ wheels/
 .pytest_cache/
 .ruff_cache/
 evals/cache/
-evals/cache/
