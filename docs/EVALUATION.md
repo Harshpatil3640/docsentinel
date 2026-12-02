@@ -84,6 +84,21 @@ invoice totals, not line items. Both texts are in `PROMPTS` in
 - Only 10 invoices, to save Groq free-tier tokens. The 100-invoice v2 run is
   not done yet.
 
+### gpt-oss-120b with v2, all 100 invoices
+
+| | v1 | v2 |
+|---|---|---|
+| Invoices with a mistake | 0 | 0 |
+| All fields right | 100% | 100% |
+| Right decision | 100% | 100% |
+| Problems caught | 30/30 | 30/30 |
+| False alarms | 0/70 | 0/70 |
+| Avg time | 2.5 s | 2.4 s |
+| Avg tokens | 1466 | 1479 |
+
+- No regressions: v2 did not hurt the default model. The default setup
+  (gpt-oss-120b + prompt v2) is now measured on the full set.
+
 ### What still goes wrong
 
 - INV-0004 and INV-0010: llama3.2:3b still added the same 5 summary rows
@@ -104,10 +119,11 @@ invoice totals, not line items. Both texts are in `PROMPTS` in
   general.
 - 10 invoices is a small sample: 8/10 vs 1/10 is a clear change, but the exact
   percentages are rough.
+- gpt-oss-20b with v2 was checked on 10 invoices only; a full run is not
+  planned because 20b is not the default model.
 
 ## Next steps
 
-- Run gpt-oss-20b and 120b with v2 on all 100 invoices when tokens allow.
 - A harder test set: more layouts, scanned PDFs, missing fields, and
   prompt-injection text inside invoices (Phase 6).
 
