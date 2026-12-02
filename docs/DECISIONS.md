@@ -52,3 +52,25 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
   mistakes on 10 invoices.
 - **Revisit:** after the 100-invoice v2 runs for gpt-oss, or when a new
   invoice layout is added to the test set.
+
+## D11 - Human review in the CLI, state in a separate SQLite file (2026-12-02)
+
+- **Context:** Invoices with a "review" finding (for example a changed bank
+  account) need a person to decide. The decision can come hours later, after
+  the program has stopped.
+- **Decision:**
+  - The review is done in the command line (`pending`, `review`) for now. A
+    web UI comes in Phase 8.
+  - LangGraph saves paused state in its own file, `data/checkpoints.db`,
+    separate from `docsentinel.db`.
+  - thread_id = the invoice file name (for example `INV-0039`).
+  - Processing an invoice that already has a thread is refused.
+- **Why:**
+  - The CLI is enough to prove the pause and resume work, without UI code.
+  - A separate file keeps LangGraph's internal tables away from our own data;
+    it can be deleted without losing decisions.
+  - The file name is unique in the dataset and easy to type in `review`.
+  - Refusing keeps the audit trail honest: a decision is never silently
+    replaced by a second run.
+- **Revisit:** in Phase 8 (web UI), or when invoices arrive from a source
+  where file names are not unique.

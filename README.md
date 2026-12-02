@@ -38,6 +38,33 @@ Python 3.12 · uv · LangGraph · Groq and Ollama · pdfplumber · SQLite · pyt
 
 Details: [docs/EVALUATION.md](docs/EVALUATION.md)
 
+## Human review workflow (v0.5)
+
+Invoices the rules send to "review" pause until a person decides. The paused
+state is saved in SQLite, so it survives a restart.
+
+| Command | What it does |
+|---|---|
+| `uv run docsentinel process <pdf>` | Runs the workflow: approve, reject, or wait for review |
+| `uv run docsentinel pending` | Lists invoices waiting for review, with the reasons |
+| `uv run docsentinel review <id> --approve \| --reject --note "..."` | Gives the human decision (reviewer: your login, or `--reviewer`) |
+| `uv run docsentinel history <id>` | Shows the stored result: decision, reviewer, note, time |
+
+Example (real output, shortened):
+
+```text
+> uv run docsentinel process data/invoices/INV-0039.pdf
+Invoice INV-0039 from Kale LLC
+  [REVIEW] bank_account_changed: Bank account differs from the vendor master (possible fraud)
+WAITING FOR REVIEW: INV-0039
+
+> uv run docsentinel review INV-0039 --approve --note "Bank change confirmed by phone with vendor"
+Reviewed by hp: Bank change confirmed by phone with vendor
+Decision: APPROVE
+```
+
+How it works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
 ## License
 
 MIT

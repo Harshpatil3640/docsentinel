@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.5 (2026-12-02) - LangGraph workflow with human review
+
+### Added
+
+- `src/docsentinel/agent.py`: LangGraph workflow parse -> extract -> validate
+  -> record, with a pause (`interrupt()`) for invoices the rules send to review.
+- Paused state is saved in `data/checkpoints.db` (SQLite), so a review can be
+  finished after a restart. thread_id = invoice file name.
+- `decisions` table in `docsentinel.db`: final decision, reviewer, note and
+  time (IST) for every invoice.
+- Commands `process`, `pending`, `review` and `history`.
+- 11 tests for the workflow with a fake extractor, no LLM calls (46 total).
+- Dependencies: `langgraph`, `langgraph-checkpoint-sqlite`.
+
+### Changed
+
+- Processing the same invoice file again is refused instead of overwriting its
+  history (D11).
+- `extract` and `validate` work as before.
+
 ## v0.4.1 (2026-11-30) - Prompt v2
 
 ### Added
