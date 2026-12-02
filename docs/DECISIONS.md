@@ -94,3 +94,34 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
 - **Revisit:** if a step ever needs to undo a write (then it needs a real
   transaction across steps), or when the web UI adds a way to change a
   decision on purpose.
+
+## D13 - Vendor memory: verified, explicit and append-only (2026-12-02)
+
+- **Context:** After a reviewer approves a `bank_account_changed` invoice,
+  the next invoice with the same account is flagged again. But "our bank
+  account has changed" is a common fraud, so updating vendor data must be
+  hard to do by mistake or on the invoice's word alone.
+- **Decision:**
+  - Approving never changes vendor data by default. Only
+    `--update-vendor-bank` does, together with `--approve`.
+  - It is refused before resuming unless the invoice was flagged
+    `bank_account_changed` and `--verification` has at least 10 characters.
+  - The new account is taken from the extracted invoice, never typed.
+  - Changes are appended to `vendor_changes`. Triggers block UPDATE and
+    DELETE. `vendors.csv` is never edited.
+  - The workflow uses `vendors.csv` + the latest change per vendor and field.
+    The evaluation uses `vendors.csv` only.
+  - No automatic vendor creation for `unknown_vendor`: approving it approves
+    only that invoice.
+- **Why:**
+  - An explicit flag and a written verification make the reviewer confirm
+    the change outside the invoice (for example by phone, using a number
+    already on file).
+  - Taking the account from the invoice avoids typing mistakes.
+  - An append-only log gives a full audit trail and keeps the original data.
+  - Evaluation results must stay reproducible, so they ignore local changes.
+  - Adding a new vendor needs more checks (GSTIN verification with the
+    government portal, KYC), which this project does not have yet.
+- **Known limitation:** one person can both approve and verify. Real systems
+  need two different people (maker-checker).
+- **Revisit:** in Phase 8, with real users and roles.

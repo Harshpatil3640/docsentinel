@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.5.2 (2026-12-02) - Vendor memory
+
+### Added
+
+- `review --update-vendor-bank --verification "..."`: after a verified bank
+  change, save the invoice's bank account as the vendor's new account.
+- `vendor_changes` table: append-only log of vendor changes (old and new
+  value, who, when, verification, invoice).
+- `vendor-history <gstin>` command. `history` shows whether the review
+  updated the vendor.
+- 13 tests for vendor memory (63 total).
+
+### Changed
+
+- The workflow checks invoices against `vendors.csv` plus the latest approved
+  changes. `vendors.csv` is never edited; the evaluation still uses it only.
+- `review` with `--update-vendor-bank` is refused before resuming unless the
+  action is approve, the invoice was flagged `bank_account_changed`, and the
+  verification has at least 10 characters (D13).
+
+### Removed
+
+- Empty `app/` placeholder (Phase 8 will create it).
+
 ## v0.5.1 (2026-12-02) - Crash recovery fix
 
 ### Fixed
