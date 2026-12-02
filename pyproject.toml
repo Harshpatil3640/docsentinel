@@ -21,6 +21,12 @@ dependencies = [
 [project.scripts]
 docsentinel = "docsentinel:main"
 
+[project.optional-dependencies]
+tracing = [
+    "arize-phoenix-otel>=0.17.3",
+    "openinference-instrumentation-langchain>=0.1.90",
+]
+
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
