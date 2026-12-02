@@ -81,8 +81,8 @@ invoice totals, not line items. Both texts are in `PROMPTS` in
 
 - First 10 invoices: 100% all fields right, 100% right decision, 3/3 caught,
   0/7 false alarms. `diff` shows 0 mistakes. v2 did not hurt it here.
-- Only 10 invoices, to save Groq free-tier tokens. The 100-invoice v2 run is
-  not done yet.
+- Only 10 invoices, to save Groq free-tier tokens. A full 100-invoice run is
+  not planned because 20b is not the default model (D10).
 
 ### gpt-oss-120b with v2, all 100 invoices
 
@@ -130,6 +130,7 @@ invoice totals, not line items. Both texts are in `PROMPTS` in
 ## Reproduce
 
     uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-120b --prompt v1 --delay 12
+    uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-120b --prompt v2 --delay 12
     uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-20b --prompt v1 --delay 12
     uv run python evals/run_evals.py run --provider groq --model openai/gpt-oss-20b --prompt v2 --limit 10 --delay 12
     uv run python evals/run_evals.py run --provider ollama --model llama3.2:3b --prompt v1 --limit 10
