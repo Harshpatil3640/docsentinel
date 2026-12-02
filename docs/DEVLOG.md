@@ -55,3 +55,13 @@
 - Still wrong: INV-0004 and INV-0010 (single-item invoices) got 5 extra rows.
 - Lesson: keep the old prompt and its results, then measure the new one on
   the same invoices. One sentence fixed most of it, but not all.
+
+## 2026-12-02 - Prompt v2 on gpt-oss-120b
+
+- Ran gpt-oss-120b with prompt v2 on all 100 invoices: 0 mistakes, 100% all
+  fields right, 100% right decisions, 30/30 caught, 0/70 false alarms,
+  2.4 s and 1479 tokens per invoice.
+- No regressions from v1, so the default setup (D8 model + D10 prompt) is
+  now fully measured.
+- The run was interrupted and resumed from the cache; finished invoices were
+  skipped, so no API call was made twice.
