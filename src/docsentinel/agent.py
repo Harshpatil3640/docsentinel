@@ -214,25 +214,27 @@ def process_invoice(graph: CompiledStateGraph, pdf_path: str | Path) -> dict:
     "__interrupt__" set when it waits for review.
 
     ValueError if this invoice was processed before (history is never
-    overwritten). A crash mid-run removes the thread so it can be run again.
+    overwritten). If an earlier run crashed, it continues from the node that
+    failed. Starting over would run validate again, and the invoice, already
+    saved by that run, would be flagged as a duplicate of itself.
     """
     invoice_id = Path(pdf_path).stem
     config = _config(invoice_id)
-    if graph.get_state(config).values:
-        if is_waiting(graph, invoice_id):
-            status = "is waiting for review"
-        else:
-            status = "was already processed"
+    state = graph.get_state(config)
+    if state.interrupts:
+        raise ValueError(f"{invoice_id} is waiting for review.")
+    if state.values and not state.next:
         raise ValueError(
-            f"{invoice_id} {status}. See: docsentinel history {invoice_id}"
+            f"{invoice_id} was already processed. See: docsentinel history {invoice_id}"
         )
-    try:
-        return graph.invoke(
-            {"pdf_path": str(pdf_path), "invoice_id": invoice_id}, config
-        )
-    except Exception:
-        graph.checkpointer.delete_thread(invoice_id)
-        raise
+    if state.next:  # a crashed run: continue it
+        return graph.invoke(None, config, durability="sync")
+    # "sync": each node's checkpoint is on disk before the next node runs.
+    return graph.invoke(
+        {"pdf_path": str(pdf_path), "invoice_id": invoice_id},
+        config,
+        durability="sync",
+    )
 
 
 def resume_review(
@@ -246,6 +248,15 @@ def resume_review(
     # Check before resuming: LangGraph keeps a resume value even if the node
     # then fails, so a bad value would be replayed on every later resume.
     answer = check_resume({"action": action, "reviewer": reviewer, "note": note})
-    if not is_waiting(graph, invoice_id):
+    state = graph.get_state(_config(invoice_id))
+    if state.next and not state.interrupts and state.values.get("final_decision"):
+        # Reviewed, then the run crashed. Never override the given decision.
+        raise ValueError(
+            f"{invoice_id}: the decision "
+            f"({state.values['final_decision'].upper()}) is already recorded, "
+            "but the run did not finish. To finish it, run: "
+            f"docsentinel process {state.values['pdf_path']}"
+        )
+    if not state.interrupts:
         raise ValueError(f"{invoice_id} is not waiting for review.")
-    return graph.invoke(Command(resume=answer), _config(invoice_id))
+    return graph.invoke(Command(resume=answer), _config(invoice_id), durability="sync")

@@ -174,3 +174,76 @@ def test_crash_mid_run_can_be_retried(make_graph, paths):
         agent.process_invoice(graph, pdf("INV-0013"))
     state = agent.process_invoice(make_graph(), pdf("INV-0013"))
     assert state["final_decision"] == "approve"
+
+
+def crash_once(monkeypatch, name: str) -> None:
+    """Make db.<name> fail on its first call only, like a crash mid-write."""
+    real = getattr(db, name)
+    calls = []
+
+    def flaky(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:
+            raise sqlite3.OperationalError("disk I/O error")
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(db, name, flaky)
+
+
+def test_retry_after_crash_in_record_is_not_a_self_duplicate(
+    make_graph, paths, monkeypatch
+):
+    # record saves to `invoices` first, then crashes in save_decision.
+    crash_once(monkeypatch, "save_decision")
+    with pytest.raises(sqlite3.OperationalError):
+        agent.process_invoice(make_graph(), pdf("INV-0013"))
+    state = agent.process_invoice(make_graph(), pdf("INV-0013"))
+    assert "duplicate_invoice" not in {f["rule"] for f in state["findings"]}
+    assert state["final_decision"] == "approve"
+    assert stored(paths, "INV-0013")["final_decision"] == "approve"
+
+
+def test_retry_after_crash_in_queue_review_is_not_a_self_duplicate(
+    make_graph, paths, monkeypatch
+):
+    # queue_review saves to `invoices` first, then crashes in save_waiting.
+    crash_once(monkeypatch, "save_waiting")
+    with pytest.raises(sqlite3.OperationalError):
+        agent.process_invoice(make_graph(), pdf("INV-0039"))
+    state = agent.process_invoice(make_graph(), pdf("INV-0039"))
+    assert "__interrupt__" in state
+    assert {f["rule"] for f in state["findings"]} == {"bank_account_changed"}
+    assert pending_ids(paths) == ["INV-0039"]
+
+
+def test_retry_after_crash_in_record_after_review_keeps_the_review(
+    make_graph, paths, monkeypatch
+):
+    agent.process_invoice(make_graph(), pdf("INV-0039"))
+    crash_once(monkeypatch, "save_decision")
+    with pytest.raises(sqlite3.OperationalError):
+        agent.resume_review(make_graph(), "INV-0039", "approve", "asha", "ok")
+    state = agent.process_invoice(make_graph(), pdf("INV-0039"))
+    assert "duplicate_invoice" not in {f["rule"] for f in state["findings"]}
+    row = stored(paths, "INV-0039")
+    assert row["final_decision"] == "approve"
+    assert row["reviewer"] == "asha"
+    assert pending_ids(paths) == []
+    conn = sqlite3.connect(paths["db"])
+    assert conn.execute("SELECT COUNT(*) FROM invoices").fetchone()[0] == 1
+
+
+def test_review_after_crash_says_decision_is_recorded(make_graph, paths, monkeypatch):
+    agent.process_invoice(make_graph(), pdf("INV-0039"))
+    crash_once(monkeypatch, "save_decision")
+    with pytest.raises(sqlite3.OperationalError):
+        agent.resume_review(make_graph(), "INV-0039", "approve", "asha", "ok")
+    with pytest.raises(ValueError) as error:
+        agent.resume_review(make_graph(), "INV-0039", "reject", "ravi", "changed")
+    message = str(error.value)
+    assert "decision (APPROVE) is already recorded" in message
+    assert "docsentinel process data/invoices/INV-0039.pdf" in message
+    # The second answer did not override the first.
+    state = agent.process_invoice(make_graph(), pdf("INV-0039"))
+    assert state["final_decision"] == "approve"
+    assert stored(paths, "INV-0039")["reviewer"] == "asha"

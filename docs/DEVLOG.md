@@ -84,3 +84,16 @@
   resuming the graph.
 - Lesson: read how the library behaves on resume and on errors, not only the
   happy path.
+
+## 2026-12-02 - v0.5.1: Crash recovery fix
+
+- Bug: after a crash, the workflow deleted the run and started over. If the
+  invoice was already saved, the rules ran again and flagged it as a
+  duplicate of itself. A crash after a human review left the invoice stuck.
+- How I found it: wrote the crash tests first (a database write fails once,
+  then the run is retried). 2 of them failed on the old code.
+- Fix: a crashed run resumes from the step that failed, so the rules do not
+  run again. State is saved to disk after every step (`durability="sync"`).
+- `review` never overrides a decision that is already given; it says how to
+  finish the run instead.
+- Lesson: test what happens after a crash, not only that the error is raised.
