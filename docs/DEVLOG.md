@@ -65,3 +65,22 @@
   now fully measured.
 - The run was interrupted and resumed from the cache; finished invoices were
   skipped, so no API call was made twice.
+
+## 2026-12-02 - Phase 5a: LangGraph workflow with human review
+
+- Built the workflow as a LangGraph graph (langgraph 1.2.25). Invoices sent to
+  review pause with `interrupt()`; state is saved in `data/checkpoints.db`.
+- New commands: process, pending, review, history. 11 new tests, 46 total.
+- Demo with gpt-oss-120b: INV-0013 approve, INV-0037 reject, INV-0039 waited
+  for review, then approved with a note.
+- Gotcha: on resume, LangGraph runs the paused node again from its first line.
+  A database write before `interrupt()` would happen twice. Fix: the paused
+  node writes nothing; a separate `queue_review` node writes the "waiting" row
+  before the pause, and every write is safe to repeat. A test checks there
+  are no duplicate rows.
+- Second gotcha, found by testing: if the node fails on a bad resume value
+  (for example action "maybe"), LangGraph keeps that value and replays it on
+  every later resume, so the invoice gets stuck. Fix: check the action before
+  resuming the graph.
+- Lesson: read how the library behaves on resume and on errors, not only the
+  happy path.

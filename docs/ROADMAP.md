@@ -6,7 +6,8 @@
 - [x] Phase 3: Validation rules, tests and CI (v0.3)
 - [x] Phase 4: Evaluation v1 (v0.4)
 - [x] Phase 4.1: Prompt v2, summary lines are not line items (v0.4.1)
-- [ ] Phase 5: LangGraph agent with human review, memory and tracing (v0.5)
+- [x] Phase 5a: LangGraph workflow with human review (v0.5)
+- [ ] Phase 5b: Vendor memory and Phoenix tracing
 - [ ] Phase 6: Prompt-injection security (v0.6)
 - [ ] Phase 7: MCP server (v0.7)
 - [ ] Phase 8: Streamlit demo, deployed (v0.8)

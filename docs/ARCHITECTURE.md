@@ -1,6 +1,6 @@
 # Architecture
 
-## Current (v0.3): extraction and validation
+## Extraction and validation (v0.3)
 
 ```mermaid
 flowchart LR
@@ -24,12 +24,41 @@ flowchart LR
 | `src/docsentinel/llm.py` | Returns a Groq or Ollama chat model based on `LLM_PROVIDER` |
 | `src/docsentinel/extraction.py` | Sends the text to the model and forces the answer into `Invoice` |
 | `src/docsentinel/rules.py` | Plain-Python checks: GSTIN, tax type, tax math, totals, dates, duplicates, vendor, bank account |
-| `src/docsentinel/db.py` | SQLite file that remembers processed invoices, to catch duplicates |
+| `src/docsentinel/db.py` | SQLite file that remembers processed invoices (duplicates) and final decisions (audit trail) |
 | `src/docsentinel/gstin.py` | GSTIN checksum helpers |
-| `src/docsentinel/__init__.py` | Command line: `extract` and `validate` |
+| `src/docsentinel/agent.py` | LangGraph workflow with the human review pause |
+| `src/docsentinel/__init__.py` | Command line: `extract`, `validate`, `process`, `pending`, `review`, `history` |
 
 The LLM only reads. Every approve, review or reject decision comes from Python rules.
 
+## Workflow with human review (v0.5)
+
+```mermaid
+flowchart LR
+    S([start]) --> P[parse<br/>PDF to text]
+    P --> X[extract<br/>LLM]
+    X --> V[validate<br/>rules + decide]
+    V -->|approve or reject| R[record<br/>save result]
+    V -->|review| Q[queue_review<br/>mark as waiting]
+    Q --> H[/"human_review<br/>PAUSE: interrupt()"/]
+    H -.->|"human: approve or reject"| R
+    R --> E([end])
+    C[(data/checkpoints.db<br/>paused state)] -.- H
+    D[(docsentinel.db<br/>decisions)] -.- R
+```
+
+- `agent.py` builds the graph. thread_id = invoice file name (`INV-0039`).
+- **Pause:** `human_review` calls `interrupt()`. The graph stops, and its state
+  is saved in `data/checkpoints.db` (a separate SQLite file).
+- **Resume:** `docsentinel review` sends approve or reject with a note. It works
+  after a restart, because the state is read back from the checkpoint file.
+- On resume, LangGraph runs `human_review` again from its first line. So that
+  node writes nothing; `queue_review` writes the "waiting" row before the pause.
+- `record` saves the final decision, reviewer, note and time (IST) in the
+  `decisions` table.
+- Processing the same invoice again is refused, so history is never
+  overwritten (D11).
+
 ## Planned
 
-LangGraph agent with human review and vendor memory (Phase 5), prompt-injection defenses (Phase 6), MCP server (Phase 7). See [ROADMAP.md](ROADMAP.md).
+Vendor memory and tracing (Phase 5b), prompt-injection defenses (Phase 6), MCP server (Phase 7), web review UI (Phase 8). See [ROADMAP.md](ROADMAP.md).
