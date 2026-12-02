@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30), "IST")
@@ -20,7 +21,33 @@ def main() -> None:
     validate.add_argument(
         "--save", action="store_true", help="remember it, to catch duplicates later"
     )
+
+    # Human review workflow (v0.5)
+    process = commands.add_parser("process", help="run the workflow on one PDF")
+    process.add_argument("pdf", help="path to an invoice PDF")
+    commands.add_parser("pending", help="list invoices waiting for review")
+    review = commands.add_parser("review", help="approve or reject a paused invoice")
+    review.add_argument("invoice_id", help="for example INV-0039")
+    action = review.add_mutually_exclusive_group(required=True)
+    action.add_argument("--approve", action="store_true")
+    action.add_argument("--reject", action="store_true")
+    review.add_argument("--note", required=True, help="why you decided this")
+    review.add_argument("--reviewer", default=_username(), help="default: your login")
+    history = commands.add_parser("history", help="show the stored result")
+    history.add_argument("invoice_id", help="for example INV-0039")
+    for sub in (process, commands.choices["pending"], review, history):
+        sub.add_argument("--db", default="docsentinel.db", help="results database")
+        sub.add_argument(
+            "--checkpoints", default="data/checkpoints.db", help="paused workflows"
+        )
     args = parser.parse_args()
+
+    if args.command in ("process", "pending", "review", "history"):
+        try:
+            _workflow(args)
+        except ValueError as error:
+            raise SystemExit(f"Error: {error}") from None
+        return
 
     from docsentinel.extraction import extract_invoice
     from docsentinel.llm import get_llm
@@ -57,3 +84,71 @@ def main() -> None:
                 conn, invoice.vendor_gstin, invoice.invoice_number, args.pdf, decision
             )
             print("Saved to docsentinel.db")
+
+
+def _username() -> str:
+    try:
+        return os.getlogin()
+    except OSError:
+        return "unknown"
+
+
+def _print_findings(findings: list[dict]) -> None:
+    if not findings:
+        print("  All checks passed")
+    for f in findings:
+        print(f"  [{f['severity'].upper()}] {f['rule']}: {f['message']}")
+
+
+def _workflow(args: argparse.Namespace) -> None:
+    """Run the process / pending / review / history commands."""
+    from docsentinel import agent, db
+
+    conn = db.connect(args.db)
+    if args.command == "pending":
+        waiting = db.pending_reviews(conn)
+        if not waiting:
+            print("No invoices waiting for review.")
+        for row in waiting:
+            print(f"{row['invoice_id']}  {row['vendor_name']}  total {row['total']}")
+            _print_findings(row["findings"])
+        return
+
+    if args.command == "history":
+        row = db.get_decision(conn, args.invoice_id)
+        if row is None:
+            raise ValueError(f"No stored result for {args.invoice_id}.")
+        print(f"{row['invoice_id']}  {row['vendor_name']}  total {row['total']}")
+        _print_findings(row["findings"])
+        print(f"Rules decision: {row['decision'].upper()}")
+        if row["final_decision"] is None:
+            print("Final decision: WAITING FOR REVIEW")
+            return
+        print(f"Final decision: {row['final_decision'].upper()}")
+        if row["reviewer"]:
+            print(f"Reviewer: {row['reviewer']}  at {row['reviewed_at']}")
+            print(f"Note: {row['review_note']}")
+        print(f"Recorded at: {row['recorded_at']}")
+        return
+
+    graph = agent.build_graph(
+        checkpointer=agent.open_checkpointer(args.checkpoints), db_path=args.db
+    )
+    if args.command == "process":
+        state = agent.process_invoice(graph, args.pdf)
+    else:
+        decision = "approve" if args.approve else "reject"
+        state = agent.resume_review(
+            graph, args.invoice_id, decision, args.reviewer, args.note
+        )
+
+    invoice = state.get("invoice") or {}
+    print(f"Invoice {state['invoice_id']} from {invoice.get('vendor_name')}")
+    _print_findings(state["findings"])
+    if "__interrupt__" in state:
+        print(f"WAITING FOR REVIEW: {state['invoice_id']}")
+        print(f"Next: docsentinel review {state['invoice_id']} --approve|--reject")
+        return
+    if state.get("reviewer"):
+        print(f"Reviewed by {state['reviewer']}: {state['review_note']}")
+    print(f"Decision: {state['final_decision'].upper()}")
