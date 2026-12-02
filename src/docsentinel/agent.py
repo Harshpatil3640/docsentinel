@@ -31,6 +31,7 @@ from docsentinel.schemas import Invoice
 
 DEFAULT_CHECKPOINTS = "data/checkpoints.db"
 ACTIONS = ("approve", "reject")
+MIN_VERIFICATION = 10  # characters in the --verification note
 
 Extractor = Callable[[str], dict]  # invoice text -> invoice fields
 
@@ -46,6 +47,8 @@ class State(TypedDict, total=False):
     reviewer: str | None
     review_note: str | None
     reviewed_at: str | None
+    update_vendor_bank: bool  # reviewer asked to save the new bank account
+    verification: str | None  # how the bank change was verified
     error: str | None
 
 
@@ -63,11 +66,30 @@ def open_checkpointer(path: str | Path = DEFAULT_CHECKPOINTS) -> SqliteSaver:
     return SqliteSaver(sqlite3.connect(path, check_same_thread=False))
 
 
-def check_resume(value: Any) -> dict:
-    """Return the review answer if it is valid; ValueError otherwise."""
+def check_resume(value: Any, findings: list[dict] | None = None) -> dict:
+    """Return the review answer if it is valid; ValueError otherwise.
+
+    A vendor bank update needs: approve, a bank_account_changed finding, and
+    a verification note of at least MIN_VERIFICATION characters.
+    """
     if not isinstance(value, dict) or value.get("action") not in ACTIONS:
         action = value.get("action") if isinstance(value, dict) else value
         raise ValueError(f"Unknown review action {action!r}. Use approve or reject.")
+    if value.get("update_vendor_bank"):
+        if value["action"] != "approve":
+            raise ValueError("--update-vendor-bank is only allowed with --approve.")
+        rules = {f["rule"] for f in findings or []}
+        if "bank_account_changed" not in rules:
+            raise ValueError(
+                "--update-vendor-bank is only allowed when the invoice was "
+                "flagged bank_account_changed."
+            )
+        if len((value.get("verification") or "").strip()) < MIN_VERIFICATION:
+            raise ValueError(
+                "--update-vendor-bank needs --verification: how you confirmed "
+                f"the new account with the vendor (at least {MIN_VERIFICATION} "
+                "characters)."
+            )
     return value
 
 
@@ -101,7 +123,7 @@ def build_graph(
         conn = db.connect(db_path)
         found = run_all_rules(
             invoice,
-            load_vendors(),
+            db.effective_vendors(conn, load_vendors()),  # csv + approved changes
             db.seen_invoices(conn),
             today or datetime.now(IST).date(),
         )
@@ -134,12 +156,14 @@ def build_graph(
                 "findings": state["findings"],
             }
         )
-        answer = check_resume(answer)
+        answer = check_resume(answer, state["findings"])
         return {
             "final_decision": answer["action"],
             "reviewer": answer.get("reviewer"),
             "review_note": answer.get("note"),
             "reviewed_at": datetime.now(IST).isoformat(timespec="seconds"),
+            "update_vendor_bank": bool(answer.get("update_vendor_bank")),
+            "verification": answer.get("verification"),
         }
 
     def record(state: State) -> dict:
@@ -147,6 +171,8 @@ def build_graph(
         invoice = state.get("invoice") or {}
         conn = db.connect(db_path)
         _remember(conn, state)
+        if final == "approve" and state.get("update_vendor_bank"):
+            _update_vendor_bank(conn, state)
         db.save_decision(
             conn,
             {
@@ -200,6 +226,30 @@ def _remember(conn: sqlite3.Connection, state: State) -> None:
         )
 
 
+def _update_vendor_bank(conn: sqlite3.Connection, state: State) -> None:
+    """Save the invoice's bank account as the vendor's new account.
+
+    The account comes from the extracted invoice, never from the reviewer.
+    Safe to repeat: a second call for the same invoice is ignored.
+    """
+    invoice = state["invoice"]
+    gstin = invoice["vendor_gstin"]
+    current = db.effective_vendors(conn, load_vendors()).get(gstin, {})
+    db.save_vendor_change(
+        conn,
+        {
+            "vendor_gstin": gstin,
+            "field": "bank_account",
+            "old_value": current.get("bank_account"),
+            "new_value": invoice["bank_account"],
+            "invoice_id": state["invoice_id"],
+            "approved_by": state.get("reviewer") or "unknown",
+            "verification": state["verification"].strip(),
+            "changed_at": datetime.now(IST).isoformat(timespec="seconds"),
+        },
+    )
+
+
 def _config(invoice_id: str) -> dict:
     return {"configurable": {"thread_id": invoice_id}}
 
@@ -243,11 +293,21 @@ def resume_review(
     action: str,
     reviewer: str,
     note: str,
+    update_vendor_bank: bool = False,
+    verification: str | None = None,
 ) -> dict:
-    """Give the human decision to a paused invoice and finish its workflow."""
-    # Check before resuming: LangGraph keeps a resume value even if the node
-    # then fails, so a bad value would be replayed on every later resume.
-    answer = check_resume({"action": action, "reviewer": reviewer, "note": note})
+    """Give the human decision to a paused invoice and finish its workflow.
+
+    update_vendor_bank=True also saves the invoice's bank account as the
+    vendor's new account (only after a verified bank change, see D13).
+    """
+    answer = {
+        "action": action,
+        "reviewer": reviewer,
+        "note": note,
+        "update_vendor_bank": update_vendor_bank,
+        "verification": verification,
+    }
     state = graph.get_state(_config(invoice_id))
     if state.next and not state.interrupts and state.values.get("final_decision"):
         # Reviewed, then the run crashed. Never override the given decision.
@@ -259,4 +319,7 @@ def resume_review(
         )
     if not state.interrupts:
         raise ValueError(f"{invoice_id} is not waiting for review.")
+    # Check before resuming: LangGraph keeps a resume value even if the node
+    # then fails, so a bad value would be replayed on every later resume.
+    check_resume(answer, state.values["findings"])
     return graph.invoke(Command(resume=answer), _config(invoice_id), durability="sync")

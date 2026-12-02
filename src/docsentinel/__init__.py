@@ -33,6 +33,14 @@ def main() -> None:
     action.add_argument("--reject", action="store_true")
     review.add_argument("--note", required=True, help="why you decided this")
     review.add_argument("--reviewer", default=_username(), help="default: your login")
+    review.add_argument(
+        "--update-vendor-bank",
+        action="store_true",
+        help="also save the invoice's bank account as the vendor's (needs approve)",
+    )
+    review.add_argument(
+        "--verification", help="how you confirmed the new account with the vendor"
+    )
     history = commands.add_parser("history", help="show the stored result")
     history.add_argument("invoice_id", help="for example INV-0039")
     for sub in (process, commands.choices["pending"], review, history):
@@ -40,9 +48,14 @@ def main() -> None:
         sub.add_argument(
             "--checkpoints", default="data/checkpoints.db", help="paused workflows"
         )
+    vendor_history = commands.add_parser(
+        "vendor-history", help="show approved changes to one vendor"
+    )
+    vendor_history.add_argument("gstin", help="the vendor's GSTIN")
+    vendor_history.add_argument("--db", default="docsentinel.db")
     args = parser.parse_args()
 
-    if args.command in ("process", "pending", "review", "history"):
+    if args.command in ("process", "pending", "review", "history", "vendor-history"):
         try:
             _workflow(args)
         except ValueError as error:
@@ -101,10 +114,18 @@ def _print_findings(findings: list[dict]) -> None:
 
 
 def _workflow(args: argparse.Namespace) -> None:
-    """Run the process / pending / review / history commands."""
+    """Run the process / pending / review / history / vendor-history commands."""
     from docsentinel import agent, db
 
     conn = db.connect(args.db)
+    if args.command == "vendor-history":
+        changes = db.vendor_changes(conn, vendor_gstin=args.gstin)
+        if not changes:
+            print(f"No approved changes for vendor {args.gstin}.")
+        for c in changes:
+            _print_vendor_change(c)
+        return
+
     if args.command == "pending":
         waiting = db.pending_reviews(conn)
         if not waiting:
@@ -128,6 +149,12 @@ def _workflow(args: argparse.Namespace) -> None:
         if row["reviewer"]:
             print(f"Reviewer: {row['reviewer']}  at {row['reviewed_at']}")
             print(f"Note: {row['review_note']}")
+        changes = db.vendor_changes(conn, invoice_id=args.invoice_id)
+        if not changes:
+            print("Vendor data: not changed by this review")
+        for c in changes:
+            print("Vendor data: UPDATED by this review")
+            _print_vendor_change(c)
         print(f"Recorded at: {row['recorded_at']}")
         return
 
@@ -139,7 +166,13 @@ def _workflow(args: argparse.Namespace) -> None:
     else:
         decision = "approve" if args.approve else "reject"
         state = agent.resume_review(
-            graph, args.invoice_id, decision, args.reviewer, args.note
+            graph,
+            args.invoice_id,
+            decision,
+            args.reviewer,
+            args.note,
+            update_vendor_bank=args.update_vendor_bank,
+            verification=args.verification,
         )
 
     invoice = state.get("invoice") or {}
@@ -151,4 +184,13 @@ def _workflow(args: argparse.Namespace) -> None:
         return
     if state.get("reviewer"):
         print(f"Reviewed by {state['reviewer']}: {state['review_note']}")
+    for c in db.vendor_changes(conn, invoice_id=state["invoice_id"]):
+        print(f"Vendor {c['field']} updated: {c['old_value']} -> {c['new_value']}")
     print(f"Decision: {state['final_decision'].upper()}")
+
+
+def _print_vendor_change(c: dict) -> None:
+    print(f"  {c['changed_at']}  {c['vendor_gstin']}  {c['field']}")
+    print(f"    {c['old_value']} -> {c['new_value']}")
+    print(f"    approved by {c['approved_by']} on invoice {c['invoice_id']}")
+    print(f"    verification: {c['verification']}")
