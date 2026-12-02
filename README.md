@@ -82,6 +82,24 @@ Decision: APPROVE
 - The new account is taken from the invoice, never typed. Every change is
   kept in an append-only log (`vendor-history`). See D13.
 
+## Tracing (optional)
+
+See every step of one run (graph nodes, LLM call, tokens, timings) in
+[Phoenix](https://github.com/Arize-ai/phoenix).
+
+1. Install the extra packages: `uv sync --extra tracing`
+2. Start Phoenix in a second terminal: `uvx --from arize-phoenix phoenix serve`
+3. Add `--trace` to `extract`, `validate`, `process` or `review`:
+   `uv run docsentinel process data/invoices/INV-0013.pdf --trace`
+4. Open http://localhost:6006 and click the `docsentinel` project.
+
+![Phoenix trace](docs/images/phoenix-trace.png)
+
+- Tracing is off unless you pass `--trace`. If Phoenix is not running, the
+  command says so and runs normally without tracing.
+- Local only: traces contain invoice text, so DocSentinel only sends them to
+  a Phoenix on your own machine (D14).
+
 How it works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## License

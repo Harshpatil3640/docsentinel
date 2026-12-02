@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.5.3 (2026-12-02) - Phoenix tracing
+
+### Added
+
+- `--trace` on `extract`, `validate`, `process` and `review`: send a trace of
+  the run (graph nodes, LLM call, tokens, timings) to a local Phoenix.
+- Optional `tracing` extra (`uv sync --extra tracing`) with
+  `arize-phoenix-otel` and `openinference-instrumentation-langchain`.
+- `src/docsentinel/tracing.py` with `setup_tracing()`.
+- 8 tests for tracing (72 total; 2 are skipped without the extra).
+
+### Changed
+
+- Nothing changes without `--trace`: the tracing packages are not imported.
+- Tracing only sends to `localhost`, and a missing package or stopped
+  Phoenix prints one line instead of failing the command (D14).
+
 ## v0.5.2 (2026-12-02) - Vendor memory
 
 ### Added

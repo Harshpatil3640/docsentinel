@@ -48,12 +48,21 @@ def main() -> None:
         sub.add_argument(
             "--checkpoints", default="data/checkpoints.db", help="paused workflows"
         )
+    for sub in (extract, validate, process, review):
+        sub.add_argument(
+            "--trace", action="store_true", help="send a trace to local Phoenix"
+        )
     vendor_history = commands.add_parser(
         "vendor-history", help="show approved changes to one vendor"
     )
     vendor_history.add_argument("gstin", help="the vendor's GSTIN")
     vendor_history.add_argument("--db", default="docsentinel.db")
     args = parser.parse_args()
+
+    if getattr(args, "trace", False):
+        from docsentinel.tracing import setup_tracing
+
+        setup_tracing()
 
     if args.command in ("process", "pending", "review", "history", "vendor-history"):
         try:

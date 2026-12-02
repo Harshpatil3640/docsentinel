@@ -114,3 +114,30 @@
   also resume with a valid answer afterwards, which only works if the
   refusal happened before resuming.
 - Lesson: break the code on purpose to see if a test can tell.
+
+## 2026-12-02 - Phase 5c: Phoenix tracing (v0.5.3)
+
+- Added `--trace`: a run shows up in a local Phoenix as one trace (16 spans
+  for INV-0013: LangGraph, parse, extract, ChatGroq, validate, record).
+- The first draft came from another AI tool (Cline) that could not read the
+  terminal, so none of it had been run. Its test run was still hanging.
+- What I had to fix:
+  - It used one-span-at-a-time export. With Phoenix stopped, each span
+    waited about 9 seconds for retries (measured), so a run took minutes
+    and the test run hung. Fix: background export (`batch=True`) and a
+    1-second connection check before turning tracing on.
+  - It turned on the LangChain instrumentation twice (`auto_instrument=True`
+    and `LangChainInstrumentor().instrument()`). Now once, with the
+    tracer provider passed in.
+  - A test set up real tracing inside the shared pytest process, so it
+    leaked into every later test. Now the "no import" check runs in a fresh
+    Python process, and no test turns tracing on.
+  - No test for `--trace` in `--help`; no check that the endpoint is local.
+    Both added.
+  - Phoenix's config banner went to stdout and mixed with the CLI output.
+    Now one short line goes to stderr.
+- Live check: with Phoenix running, `process INV-0013 --trace` printed
+  APPROVE and the trace appeared in Phoenix. With Phoenix stopped, it
+  printed "Tracing off: Phoenix is not running" and still APPROVE.
+- Lesson: a draft that was never run is a guess. Measure the failure case
+  (Phoenix stopped), not only the happy path.
