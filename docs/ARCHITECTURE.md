@@ -69,6 +69,18 @@ flowchart LR
   per vendor and field. `vendors.csv` itself is never edited.
 - The evaluation uses `vendors.csv` only, so its results stay reproducible.
 
+## Tracing (v0.5.3, optional)
+
+- `--trace` calls `tracing.setup_tracing()` before the command runs. It
+  registers an OpenTelemetry tracer for the project `docsentinel` and turns on
+  `LangChainInstrumentor`, which records every graph node, chain and LLM call.
+- Phoenix packages are an optional extra and are imported only inside
+  `setup_tracing()`, so runs without `--trace` (and CI) never load them.
+- Spans go to a local Phoenix (`PHOENIX_COLLECTOR_ENDPOINT`, default
+  `http://localhost:6006/v1/traces`) from a background thread. Missing
+  packages, a non-local endpoint or a stopped Phoenix only print a message;
+  processing continues without tracing (D14).
+
 ## Planned
 
-Tracing with Phoenix (Phase 5c), prompt-injection defenses (Phase 6), MCP server (Phase 7), web review UI (Phase 8). See [ROADMAP.md](ROADMAP.md).
+Prompt-injection defenses (Phase 6), MCP server (Phase 7), web review UI (Phase 8). See [ROADMAP.md](ROADMAP.md).

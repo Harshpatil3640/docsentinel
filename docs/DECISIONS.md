@@ -125,3 +125,30 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
 - **Known limitation:** one person can both approve and verify. Real systems
   need two different people (maker-checker).
 - **Revisit:** in Phase 8, with real users and roles.
+
+## D14 - Optional local tracing with Phoenix (2026-12-02)
+
+- **Context:** When an extraction is wrong or slow, the CLI output does not
+  show which step failed, what the LLM was sent, or how many tokens it used.
+  Phoenix shows each run as a tree of steps. But traces contain the full
+  invoice text, and the tracing packages are large.
+- **Decision:**
+  - Tracing is off by default. `--trace` turns it on for `extract`,
+    `validate`, `process` and `review`.
+  - `arize-phoenix-otel` and `openinference-instrumentation-langchain` are an
+    optional extra (`uv sync --extra tracing`), not main dependencies. They
+    are imported only inside `setup_tracing()`.
+  - Spans go only to a Phoenix on this machine (`localhost`, `127.0.0.1` or
+    `::1`). Any other endpoint is refused. No hosted Phoenix, no API keys.
+  - Tracing never stops processing: missing packages, a non-local endpoint
+    or a stopped Phoenix print one line, and the command runs untraced.
+    Spans are sent from a background thread (`batch=True`).
+- **Why:**
+  - CI and normal runs stay small and fast; no new dependency for users who
+    do not trace.
+  - Invoice text (GSTINs, bank accounts, amounts) must not leave the machine.
+  - With the default one-span-at-a-time export, a stopped Phoenix made each
+    span wait about 9 seconds for retries. A quick connection check before
+    turning tracing on avoids that.
+- **Revisit:** in Phase 8, if the deployed demo needs monitoring (then with
+  a self-hosted collector and masked invoice text).
