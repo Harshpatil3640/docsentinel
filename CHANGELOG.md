@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.5.1 (2026-12-02) - Crash recovery fix
+
+### Fixed
+
+- Retrying a crashed run no longer flags the invoice as a duplicate of itself
+  (it was rejected instead of approved or sent to review).
+- An invoice whose run crashed after the human review is no longer stuck: the
+  run can be finished with `docsentinel process <pdf>`.
+
+### Changed
+
+- A crashed run now resumes from the step that failed instead of starting
+  over (D12).
+- Workflow state is saved after every step (`durability="sync"`).
+- `review` on an invoice that already has a decision says the decision is
+  recorded and how to finish the run. It never overrides the decision.
+- 4 new tests for crash recovery (50 total).
+
 ## v0.5 (2026-12-02) - LangGraph workflow with human review
 
 ### Added

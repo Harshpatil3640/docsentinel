@@ -74,3 +74,23 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
     replaced by a second run.
 - **Revisit:** in Phase 8 (web UI), or when invoices arrive from a source
   where file names are not unique.
+
+## D12 - Crashed runs resume; `review` never overrides a decision (2026-12-02)
+
+- **Context:** In v0.5 a crashed run was deleted and started over. The rules
+  then ran again and flagged the invoice as a duplicate of itself, because
+  the first run had already saved it.
+- **Decision:**
+  - A crashed run resumes from the step that failed (LangGraph checkpoint).
+  - State is saved after every step (`durability="sync"`).
+  - If a reviewer's decision is already saved, `review` refuses a new one and
+    says to run `docsentinel process <pdf>` to finish.
+- **Why:**
+  - Steps that finished are not repeated, so their results (and their
+    database writes) stay correct.
+  - The step that failed runs again, and every write is safe to repeat.
+  - The audit trail keeps the first human decision; a second answer cannot
+    silently replace it.
+- **Revisit:** if a step ever needs to undo a write (then it needs a real
+  transaction across steps), or when the web UI adds a way to change a
+  decision on purpose.
