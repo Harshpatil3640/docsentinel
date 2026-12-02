@@ -31,17 +31,20 @@ flowchart LR
 
 The LLM only reads. Every approve, review or reject decision comes from Python rules.
 
-## Workflow with human review (v0.5)
+## Workflow with human review (v0.5, vendor memory v0.5.2)
 
 ```mermaid
 flowchart LR
     S([start]) --> P[parse<br/>PDF to text]
     P --> X[extract<br/>LLM]
     X --> V[validate<br/>rules + decide]
+    M[("vendors.csv<br/>+ latest vendor_changes")] -.-> V
     V -->|approve or reject| R[record<br/>save result]
     V -->|review| Q[queue_review<br/>mark as waiting]
     Q --> H[/"human_review<br/>PAUSE: interrupt()"/]
     H -.->|"human: approve or reject"| R
+    R -->|"approved with --update-vendor-bank"| U[vendor update<br/>account from the invoice]
+    U --> L[(vendor_changes<br/>append-only)]
     R --> E([end])
     C[(data/checkpoints.db<br/>paused state)] -.- H
     D[(docsentinel.db<br/>decisions)] -.- R
@@ -58,7 +61,14 @@ flowchart LR
   `decisions` table.
 - Processing the same invoice again is refused, so history is never
   overwritten (D11).
+- **Vendor memory (v0.5.2):** inside `record`, an approval with
+  `--update-vendor-bank` appends the invoice's bank account to
+  `vendor_changes`. Only after a `bank_account_changed` finding and a
+  verification note, checked before resuming (D13).
+- `validate` uses the effective master: `vendors.csv` plus the latest change
+  per vendor and field. `vendors.csv` itself is never edited.
+- The evaluation uses `vendors.csv` only, so its results stay reproducible.
 
 ## Planned
 
-Vendor memory and tracing (Phase 5b), prompt-injection defenses (Phase 6), MCP server (Phase 7), web review UI (Phase 8). See [ROADMAP.md](ROADMAP.md).
+Tracing with Phoenix (Phase 5c), prompt-injection defenses (Phase 6), MCP server (Phase 7), web review UI (Phase 8). See [ROADMAP.md](ROADMAP.md).

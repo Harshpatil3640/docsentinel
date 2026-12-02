@@ -49,6 +49,7 @@ state is saved in SQLite, so it survives a restart.
 | `uv run docsentinel pending` | Lists invoices waiting for review, with the reasons |
 | `uv run docsentinel review <id> --approve \| --reject --note "..."` | Gives the human decision (reviewer: your login, or `--reviewer`) |
 | `uv run docsentinel history <id>` | Shows the stored result: decision, reviewer, note, time |
+| `uv run docsentinel vendor-history <gstin>` | Shows approved changes to one vendor |
 
 Example (real output, shortened):
 
@@ -62,6 +63,24 @@ WAITING FOR REVIEW: INV-0039
 Reviewed by hp: Bank change confirmed by phone with vendor
 Decision: APPROVE
 ```
+
+### Verified bank change (v0.5.2)
+
+Approving does not change vendor data. To save the new bank account, add
+`--update-vendor-bank` and say how you checked it:
+
+```text
+> uv run docsentinel review INV-0039 --approve --update-vendor-bank --note "Bank change confirmed" --verification "Called Kale LLC on the phone number in our records, confirmed new account"
+Reviewed by hp: Bank change confirmed
+Vendor bank_account updated: 377150435753 -> 455342117469
+Decision: APPROVE
+```
+
+- Why the verification is required: a fake "our bank account changed"
+  invoice is a common fraud, so the change must be confirmed through a
+  contact you already trust, not through the invoice itself.
+- The new account is taken from the invoice, never typed. Every change is
+  kept in an append-only log (`vendor-history`). See D13.
 
 How it works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 

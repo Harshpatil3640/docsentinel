@@ -97,3 +97,20 @@
 - `review` never overrides a decision that is already given; it says how to
   finish the run instead.
 - Lesson: test what happens after a crash, not only that the error is raised.
+
+## 2026-12-02 - Phase 5b: Vendor memory (v0.5.2)
+
+- Added `review --update-vendor-bank --verification "..."`: a verified bank
+  change can update the vendor, stored in an append-only `vendor_changes`
+  table. `vendors.csv` is never edited.
+- The workflow uses vendors.csv + the latest changes; the evaluation uses the
+  CSV only, so its results do not change.
+- Demo (gpt-oss-120b): without verification the update was refused and
+  INV-0039 stayed pending; with it, Kale LLC's account changed
+  377150435753 -> 455342117469, shown by `vendor-history` and `history`.
+- Found while testing: when I removed the check before resuming, the tests
+  still passed, because the node raised the same error. But the invoice was
+  then stuck (LangGraph replays a bad resume value, D12). Fix: the tests now
+  also resume with a valid answer afterwards, which only works if the
+  refusal happened before resuming.
+- Lesson: break the code on purpose to see if a test can tell.
