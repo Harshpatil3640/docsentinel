@@ -1,4 +1,4 @@
-from docsentinel.rules import decide, run_all_rules
+from docsentinel.rules import check_dates, decide, run_all_rules
 
 from .conftest import TODAY
 
@@ -98,6 +98,15 @@ def test_due_before_invoice(same_state_invoice, vendors):
 def test_bad_date_format(same_state_invoice, vendors):
     inv = same_state_invoice.model_copy(update={"invoice_date": "01/06/2026"})
     assert rule_names(check(inv, vendors)) == {"bad_date"}
+
+
+def test_bad_date_format_is_review(same_state_invoice):
+    inv = same_state_invoice.model_copy(update={"invoice_date": "17/11/2026"})
+    findings = check_dates(inv, TODAY)
+    assert len(findings) == 1
+    f = findings[0]
+    assert f.rule == "bad_date"
+    assert f.severity == "review"
 
 
 def test_duplicate_invoice(same_state_invoice, vendors):
