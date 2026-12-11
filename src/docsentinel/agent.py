@@ -10,6 +10,12 @@ restart. thread_id = invoice_id (the PDF file name without .pdf).
 LangGraph re-runs an interrupted node from its first line when resumed, so
 human_review has no side effects. The "waiting" row is written by
 queue_review, which finishes before the pause and is not run again.
+
+Security (see SECURITY.md): the file is size-checked before it is read, and
+an oversized file is rejected without calling the model. After extraction,
+validate also looks for text that talks to an AI (suspicious_content) and for
+model values that are not in the document (ungrounded_field). Both go to a
+human; neither can approve anything.
 """
 
 import sqlite3
@@ -26,12 +32,21 @@ from langgraph.types import Command, interrupt
 
 from docsentinel import IST, db
 from docsentinel.parsing import pdf_to_text
-from docsentinel.rules import decide, load_vendors, run_all_rules
+from docsentinel.rules import Finding, decide, load_vendors, run_all_rules
 from docsentinel.schemas import Invoice
+from docsentinel.security import (
+    InputRejected,
+    check_file_size,
+    check_grounding,
+    check_suspicious_content,
+    check_text_size,
+)
 
 DEFAULT_CHECKPOINTS = "data/checkpoints.db"
 ACTIONS = ("approve", "reject")
 MIN_VERIFICATION = 10  # characters in the --verification note
+# A bank change cannot be saved from an invoice that also looks tampered with.
+BLOCKS_VENDOR_UPDATE = ("suspicious_content", "ungrounded_field")
 
 Extractor = Callable[[str], dict]  # invoice text -> invoice fields
 
@@ -40,6 +55,7 @@ class State(TypedDict, total=False):
     pdf_path: str
     invoice_id: str
     text: str
+    input_error: str | None  # set when the file was refused (too big)
     invoice: dict | None
     findings: list[dict]  # each: rule, severity, message
     decision: str  # approve / review / reject, from the rules
@@ -70,7 +86,9 @@ def check_resume(value: Any, findings: list[dict] | None = None) -> dict:
     """Return the review answer if it is valid; ValueError otherwise.
 
     A vendor bank update needs: approve, a bank_account_changed finding, and
-    a verification note of at least MIN_VERIFICATION characters.
+    a verification note of at least MIN_VERIFICATION characters. It is also
+    refused when the invoice has a suspicious_content or ungrounded_field
+    finding: the new account could come from an attacker.
     """
     if not isinstance(value, dict) or value.get("action") not in ACTIONS:
         action = value.get("action") if isinstance(value, dict) else value
@@ -83,6 +101,13 @@ def check_resume(value: Any, findings: list[dict] | None = None) -> dict:
             raise ValueError(
                 "--update-vendor-bank is only allowed when the invoice was "
                 "flagged bank_account_changed."
+            )
+        blocked = [rule for rule in BLOCKS_VENDOR_UPDATE if rule in rules]
+        if blocked:
+            raise ValueError(
+                "--update-vendor-bank is not allowed: this invoice also has "
+                f"{', '.join(blocked)}. Approve without --update-vendor-bank, "
+                "or reject it."
             )
         if len((value.get("verification") or "").strip()) < MIN_VERIFICATION:
             raise ValueError(
@@ -104,20 +129,36 @@ def build_graph(
     checkpointer = checkpointer or open_checkpointer()
 
     def parse(state: State) -> dict:
-        return {"text": pdf_to_text(state["pdf_path"])}
+        try:
+            check_file_size(state["pdf_path"])  # before reading the file
+            text = pdf_to_text(state["pdf_path"])
+            check_text_size(text)
+        except InputRejected as error:
+            return {"text": "", "input_error": str(error)}
+        return {"text": text, "input_error": None}
 
     def extract(state: State) -> dict:
+        if state.get("input_error"):  # refused input never reaches the model
+            return {"invoice": None, "error": state["input_error"]}
         try:
             return {"invoice": extract_fields(state["text"]), "error": None}
         except ValueError as error:  # the model's answer did not fit the schema
             return {"invoice": None, "error": str(error)}
 
     def validate(state: State) -> dict:
+        if state.get("input_error"):
+            refused = Finding(
+                "input_rejected", "reject", f"Input refused: {state['input_error']}"
+            )
+            return {"findings": [asdict(refused)], "decision": "reject"}
+        text = state.get("text") or ""
+        suspicious = check_suspicious_content(text)
         if state.get("invoice") is None:
             message = f"Extraction failed: {state.get('error')}"
             findings = [
                 {"rule": "extraction_failed", "severity": "review", "message": message}
             ]
+            findings += [asdict(f) for f in suspicious]
             return {"findings": findings, "decision": "review"}
         invoice = Invoice(**state["invoice"])
         conn = db.connect(db_path)
@@ -128,6 +169,8 @@ def build_graph(
             today or datetime.now(IST).date(),
         )
         conn.close()
+        found += suspicious
+        found += check_grounding(invoice, text)
         return {"findings": [asdict(f) for f in found], "decision": decide(found)}
 
     def queue_review(state: State) -> dict:

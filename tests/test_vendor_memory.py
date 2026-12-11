@@ -5,11 +5,13 @@ import shutil
 import sqlite3
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
 from docsentinel import agent, db, main
 from docsentinel.evaluation import decisions_for
+from docsentinel.parsing import pdf_to_text
 from docsentinel.rules import load_vendors
 
 from .conftest import TODAY
@@ -58,7 +60,14 @@ def next_invoice(paths, invoice_id: str, bank_account: str) -> dict:
     }
     copy = paths["dir"] / f"{invoice_id}.pdf"
     shutil.copy(pdf("INV-0039"), copy)
-    return agent.process_invoice(graph_for(paths, lambda text: fields), copy)
+    # Like a real invoice, the text shows the values the model returns.
+    text = (
+        pdf_to_text(copy)
+        .replace(LABEL["fields"]["invoice_number"], fields["invoice_number"])
+        .replace(NEW_ACCOUNT, bank_account)
+    )
+    with patch.object(agent, "pdf_to_text", lambda path: text):
+        return agent.process_invoice(graph_for(paths, lambda _: fields), copy)
 
 
 def rules_of(state: dict) -> set[str]:

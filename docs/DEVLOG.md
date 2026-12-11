@@ -141,3 +141,27 @@
   printed "Tracing off: Phoenix is not running" and still APPROVE.
 - Lesson: a draft that was never run is a guess. Measure the failure case
   (Phoenix stopped), not only the happy path.
+
+
+## 2026-12-11 - Phase 6: Security (v0.6)
+
+- Built checks against hostile invoices: size limits, an injection scan, a
+  grounding check, and terminal cleaning. Plus 11 attack tests with a fake
+  model that obeys the attacker, and `SECURITY.md`.
+- What I found while building:
+  - The prompt wrapped the text in `<invoice>` tags, but text containing
+    `</invoice>` could close the block early. Fake tags are now removed.
+  - The old `validate` command did not use the workflow, so it skipped every
+    new check. It now runs them.
+  - The grounding check flagged the vendor-memory test. The fake model
+    returned values that were not in the PDF text. A first fix loosened the
+    assertion, which was wrong. The test now uses text that shows the values,
+    and the strict assertion is back.
+  - Two attacks (fake JSON, an invented bank account) match no scan phrase.
+    The vendor master and the grounding check catch them. The scan alone is
+    not enough.
+- Numbers: 123 tests. No false alarms on the 100 sample invoices.
+- Not done: real models were not run against the attacks, prompt v3 is not
+  measured, and there is no maker-checker. All are listed in `SECURITY.md`.
+- Lesson: trust a check only after running it on clean data (false alarms)
+  and on hostile data (misses). A loosened test hides a real problem.
