@@ -106,6 +106,46 @@ How it works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 MIT
 
+## MCP server (v0.7)
+
+DocSentinel can run as an MCP server, so an AI app can call it as a tool.
+
+| Tool | What it does |
+|---|---|
+| `process_invoice` | Check one PDF from the inbox folder (one model call) |
+| `list_pending_reviews` | List invoices waiting for a person |
+| `get_invoice_result` | Read a stored result |
+| `get_vendor_history` | Read approved bank changes (accounts masked) |
+
+Safety choices:
+
+- There is **no tool to approve or reject**. A person does that in the CLI.
+- Answers never contain text from an invoice: only ids, amounts and a fixed
+  sentence per rule.
+- Only plain PDF names inside one inbox folder are accepted, at most 25 per
+  server run.
+
+Try it (one real model call, temporary database):
+
+```
+uv sync --extra mcp
+uv run python scripts/mcp_demo.py INV-0039.pdf
+```
+
+Output, shortened:
+
+```
+Tools: process_invoice, list_pending_reviews, get_invoice_result, get_vendor_history
+process_invoice INV-0039.pdf -> waiting_for_human_review (bank_account_changed)
+a path trick: ../secret.pdf   -> REFUSED
+approve_invoice               -> REFUSED (unknown tool)
+```
+
+To connect an app, start the server from the project folder with
+`uv run --extra mcp python -m docsentinel.mcp_server`. It is tested with the
+MCP Python client only, not yet with a desktop AI app. Limits are listed in
+[SECURITY.md](SECURITY.md).
+
 ## Security (v0.6)
 
 An invoice is untrusted input, so DocSentinel treats its text as data:

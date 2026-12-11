@@ -190,3 +190,44 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
   attacks.
 - **Revisit:** when v3 is measured on real models; if real invoices cause false
   alarms; when a second reviewer is added (Phase 8); when OCR is added.
+
+
+
+## D16 - MCP server: submit and read only, no invoice text out (2026-12-11)
+
+- **Context:** An AI app should be able to call DocSentinel as a tool. But the
+  assistant reads every answer, so any text copied from an invoice (a vendor
+  name, a message with a quoted snippet) becomes input for that assistant:
+  a second route for prompt injection. And a tool that approves invoices would
+  let a tricked assistant approve payments.
+- **Decision:**
+  - The server uses stdio and the official `mcp` SDK (v2), as the optional
+    extra `mcp`.
+  - Four tools: `process_invoice`, `list_pending_reviews`,
+    `get_invoice_result`, `get_vendor_history`. No tool to approve, reject or
+    change a vendor. A person does that in the CLI (D11, D13).
+  - Answers contain only ids that match a strict pattern, numbers, and one
+    fixed sentence per rule (`agent_view.py`). Never vendor names, finding
+    messages, review notes or verification text. Bank accounts show the last
+    4 digits only.
+  - Only a plain PDF file name inside one inbox folder can be submitted
+    (`DOCSENTINEL_INBOX`, default `data/invoices`). No paths, no `..`, no links
+    that point outside the folder.
+  - At most 25 submissions per server run.
+  - A refusal that the code expects shows a fixed message. Any other error
+    shows only "Error executing tool"; the details stay in the server log.
+  - CI installs all extras, so the MCP and tracing tests run in CI.
+- **Why:**
+  - Human review stays the last step (D6, D11). The MCP server must not weaken
+    it.
+  - Fixed sentences lose some detail (for example which field was not found in
+    the document). That is acceptable: a person can read the details in the CLI.
+  - A path allow-list stops an assistant from sending any PDF on the computer
+    to an outside model.
+  - Each submission calls the model and costs free-tier tokens. A loop in an
+    assistant could use them all.
+  - Validation errors from the libraries can quote invoice values, so they
+    must not reach the assistant.
+- **Revisit:** when an HTTP transport is added (needs a login); if an approve
+  flow is ever wanted (it needs two people, a maker-checker); after trying it
+  in a real desktop AI app.
