@@ -161,3 +161,28 @@
 - All invoice text is cleaned of escape codes before it is printed.
 - The vendor-memory test now uses invoice text that shows the values the fake
   model returns, as a real invoice would.
+
+
+## v0.7 (2026-12-11) - MCP server
+
+### Added
+
+- `src/docsentinel/mcp_server.py`: an MCP server over stdio with four tools
+  (`process_invoice`, `list_pending_reviews`, `get_invoice_result`,
+  `get_vendor_history`). Optional extra: `uv sync --extra mcp`.
+- `src/docsentinel/agent_view.py`: the filter between DocSentinel and the
+  assistant. Only strict ids, numbers and fixed sentences get through (D16).
+- `scripts/mcp_demo.py`: a demo that starts the server as a separate program.
+- 44 new tests (167 total, with all extras installed).
+
+### Changed
+
+- CI installs all extras (`uv sync --all-extras`), so the tracing and MCP tests
+  run in CI.
+- `SECURITY.md` has an MCP section with its limits.
+
+### Security
+
+- No approve, reject or vendor-update tool. No invoice text in any answer.
+  Plain PDF names from one inbox folder only. 25 submissions per server run.
+  Bank accounts are masked.

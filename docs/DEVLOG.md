@@ -165,3 +165,27 @@
   measured, and there is no maker-checker. All are listed in `SECURITY.md`.
 - Lesson: trust a check only after running it on clean data (false alarms)
   and on hostile data (misses). A loosened test hides a real problem.
+
+
+## 2026-12-11 - Phase 7: MCP server (v0.7)
+
+- Built an MCP server with four tools, a filter for what the assistant may see,
+  and a demo script. 167 tests.
+- What I found while building:
+  - The MCP Python SDK is at v2 now and the old `FastMCP` import is gone. I
+    read the installed package and tested in memory before writing the server.
+  - My first idea returned the real finding messages and the vendor name. That
+    text comes from the invoice, so it would go straight into the assistant's
+    context. Now answers hold only strict ids, numbers and one fixed sentence
+    per rule. A test uses a vendor name that is itself an attack.
+  - The SDK hides every error behind "Error executing tool", which is safe
+    but useless. A small `UserError` class lets my own fixed messages through.
+    Library errors, which can quote invoice values, stay hidden.
+  - CI skipped the tests for optional extras without saying so. It now
+    installs all extras.
+- Demo: a separate server process, one real model call. INV-0039 came back as
+  waiting for human review. A path trick and an `approve_invoice` call were
+  both refused.
+- Not done: not tried in a desktop AI app, no HTTP transport, no login.
+- Lesson: anything an AI reads is an input channel. Filter answers the same way
+  as inputs.
