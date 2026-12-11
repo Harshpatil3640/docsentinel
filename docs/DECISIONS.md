@@ -152,3 +152,41 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
     turning tracing on avoids that.
 - **Revisit:** in Phase 8, if the deployed demo needs monitoring (then with
   a self-hosted collector and masked invoice text).
+
+## D15 - Security: plain checks and human review, not an LLM guard (2026-12-11)
+
+- **Context:** The text of an invoice is controlled by whoever sends it. A
+  tricked model could return a wrong bank account or total, and its output
+  feeds the rules. Vendor memory (D13) would also store a bank account taken
+  from the invoice.
+- **Decision:**
+  - The model still only extracts (D6). Decisions come from rules and people.
+  - New plain-Python checks: size limits (5 MB, 60,000 characters), an
+    injection scan, and a grounding check (key values must appear in the
+    document text).
+  - A scan or grounding hit is always `review`. Only an oversized input is
+    `reject`, and the model is not called. No check can approve anything.
+  - `--update-vendor-bank` is refused when the invoice has `suspicious_content`
+    or `ungrounded_field`.
+  - Fake `<invoice>` tags in the text are removed before the prompt is built.
+  - Prompt v3 is added, but the default stays v2.
+  - Invoice text is cleaned of escape codes before it is printed.
+- **Why:**
+  - An LLM guard reads the same hostile text, so it can be tricked the same
+    way. It also costs tokens, is not repeatable, and cannot be tested offline.
+    Plain checks are free and run in the tests: 11 attack cases, no network.
+  - A hit goes to review, not reject, because a false alarm should cost one
+    look from a person, not a lost invoice. There are no false alarms on the
+    100 sample invoices.
+  - Two layers cover each other. Grounding catches values that are nowhere in
+    the document. The vendor master catches a fake account that is in the text
+    (for example in an injected note).
+  - A tampered invoice must not change a vendor's stored bank account, because
+    that would redirect later payments.
+  - v3 is not the default because changing the default needs a measured
+    comparison (D10), and real runs use free-tier tokens.
+- **Known limits:** see `SECURITY.md`. The scan only knows its listed phrases,
+  there is no maker-checker, and real models were not tested against the
+  attacks.
+- **Revisit:** when v3 is measured on real models; if real invoices cause false
+  alarms; when a second reviewer is added (Phase 8); when OCR is added.

@@ -105,3 +105,21 @@ How it works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 ## License
 
 MIT
+
+## Security (v0.6)
+
+An invoice is untrusted input, so DocSentinel treats its text as data:
+
+- Files over 5 MB or 60,000 characters are rejected before any model call.
+- Text that talks to an AI ("ignore previous instructions") sends the invoice
+  to human review.
+- Key values the model returns (invoice number, GSTINs, bank account, total)
+  must appear in the document, or the invoice goes to review.
+- The model only extracts. Approve, review and reject come from plain rules
+  and from people.
+- A vendor's bank account cannot be updated from an invoice that looks
+  tampered with.
+- 11 attack cases run in the tests, with a fake model that obeys the attacker.
+
+This lowers the risk. It does not remove it. The known gaps are listed in
+[SECURITY.md](SECURITY.md).
