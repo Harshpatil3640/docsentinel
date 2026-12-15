@@ -112,3 +112,23 @@ vendor name that is itself an attack, and check it never appears in any answer.
   client, in memory and over stdio.
 - **New SDK.** The MCP Python SDK v2 is new. Its behaviour was checked against
   the installed package and the tests, not against years of use.
+
+
+## Public demo (v0.8)
+
+What protects it:
+
+- No uploads, no API key and no model calls on the host. A visitor cannot send
+  text to a model.
+- Only the fixed sample ids (`INV-` and four digits) are accepted.
+- Every visit has its own temporary folder and databases. Old folders are
+  deleted after an hour.
+- At most 20 invoices per visit; reviewer name and notes have length limits.
+- Text from invoices is cleaned and shown as plain text, never as markdown.
+
+Not defended:
+
+- The sample data is synthetic and public. Do not put real invoices in it.
+- There is no login. Anyone can act as the reviewer in the demo.
+- A visitor can still reload the page to reset the 20-run limit.
+- The demo shows the recorded model answers, not attacks on a live model.
