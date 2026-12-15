@@ -231,3 +231,33 @@ Hard errors (wrong tax, invalid GSTIN, duplicates) are rejected. Fraud signals a
 - **Revisit:** when an HTTP transport is added (needs a login); if an approve
   flow is ever wanted (it needs two people, a maker-checker); after trying it
   in a real desktop AI app.
+
+
+## D17: Public demo with recorded model answers (v0.8)
+
+- **Decision:**
+  - The public Streamlit demo has no uploads, no API key and no live model
+    calls. The model's answers for the 100 sample invoices (gpt-oss-120b,
+    prompt v2) are recorded in `data/demo_extractions.json`.
+  - Everything after extraction runs live: rules, grounding check, injection
+    scan, the pause for human review, vendor memory.
+  - Each visitor gets a private temporary folder with its own databases. At
+    most 20 invoices per visit. Reviewer name up to 30 characters, note and
+    verification up to 200.
+  - Text that comes from an invoice is shown with `st.text`, `st.json` or
+    `st.dataframe` only, never as markdown. Error messages are escaped.
+  - The demo accepts only ids like `INV-0001`, nothing else.
+  - The logic is in `demo.py` (tested). `app/streamlit_app.py` only draws it.
+  - `streamlit` is a normal dependency, so the host installs it from
+    `pyproject.toml` and `uv.lock`.
+- **Why:**
+  - A public upload box lets strangers send their own text to a model. That
+    brings prompt-injection attempts, token costs and other people's documents.
+  - An API key on a public host can leak or be used up.
+  - Recorded answers are free, always the same, and still real model output.
+  - The checks after extraction are the part of the project that does not
+    depend on the model, so they are shown live.
+  - Free hosting sleeps apps and its limits can change, so the demo must work
+    with no secrets and little memory.
+- **Revisit:** an "attack lab" tab (8b) with the 11 attack cases; a live model
+  with the visitor's own key; a login with a maker-checker for reviews.

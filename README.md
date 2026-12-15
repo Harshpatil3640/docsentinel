@@ -163,3 +163,21 @@ An invoice is untrusted input, so DocSentinel treats its text as data:
 
 This lowers the risk. It does not remove it. The known gaps are listed in
 [SECURITY.md](SECURITY.md).
+
+
+
+## Demo (v0.8)
+
+A Streamlit app lets you try the checks in a browser.
+
+- Pick one of 100 sample invoices, see the PDF page and its text, and run the
+  checks.
+- The model's answers are recorded (gpt-oss-120b, prompt v2). Nothing is
+  uploaded, there is no API key and no model is called.
+- The rules, grounding check, injection scan, the pause for human review and
+  vendor memory run live. Each visit has its own private data.
+- Run it on your computer: `uv run streamlit run app/streamlit_app.py`
+- Rebuild the recorded answers from your own evaluation run:
+  `uv run python scripts/build_demo_data.py`
+
+Limits: the data is synthetic, and there is no login (see SECURITY.md).

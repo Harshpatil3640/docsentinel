@@ -189,3 +189,20 @@
 - Not done: not tried in a desktop AI app, no HTTP transport, no login.
 - Lesson: anything an AI reads is an input channel. Filter answers the same way
   as inputs.
+
+
+
+## 2026-12-15 - Phase 8: Streamlit demo (v0.8)
+
+- Built a public demo with recorded model answers. 185 tests.
+- What I found while building:
+  - A public upload box would be a way for strangers to reach a model, so the
+    demo has none. The recorded answers still come from a real model run.
+  - My first id check allowed `inv-0003`, and on Windows that opened the real
+    file. The demo now accepts only `INV-` and four digits.
+  - Error messages go through the screen as markdown, so they are escaped too.
+- Tried locally: a clean invoice is approved, INV-0039 pauses for review, and
+  the review appears in History.
+- Not done: not deployed yet, no attack lab, no login.
+- Lesson: keep the logic out of the UI file. The logic could be tested and
+  the UI could not.

@@ -11,7 +11,7 @@
 - [x] Phase 5c: Phoenix tracing (v0.5.3) - Phase 5 complete
 - [x] Phase 6: Prompt-injection security (v0.6)
 - [x] Phase 7: MCP server (v0.7)
-- [ ] Phase 8: Streamlit demo, deployed (v0.8)
+- [x] Phase 8: Streamlit demo, deployed (v0.8)
 - [ ] Phase 9: Launch (v1.0)
 
 ## Later

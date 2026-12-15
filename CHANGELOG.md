@@ -186,3 +186,23 @@
 - No approve, reject or vendor-update tool. No invoice text in any answer.
   Plain PDF names from one inbox folder only. 25 submissions per server run.
   Bank accounts are masked.
+
+
+
+## v0.8 (2026-12-15) - Streamlit demo
+
+### Added
+
+- `app/streamlit_app.py`: a public demo with four tabs (check an invoice,
+  review queue, history, about).
+- `src/docsentinel/demo.py`: the demo logic (recorded answers, private visit
+  folders, limits, cleaning of invoice text).
+- `data/demo_extractions.json`: recorded gpt-oss-120b (prompt v2) answers for
+  the 100 sample invoices, built by `scripts/build_demo_data.py`.
+- `streamlit` as a normal dependency, and `.streamlit/config.toml`.
+- 18 tests for the demo (185 total).
+
+### Changed
+
+- Nothing in the checks changes. The demo has no uploads, no API key and no
+  model calls (D17).
