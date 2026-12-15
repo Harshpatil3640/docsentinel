@@ -1,0 +1,4119 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "prompt_version": "v2",
+ "note": "Recorded model output for the synthetic sample invoices.",
+ "invoices": {
+  "INV-0001": {
+   "invoice_number": "V009-2026-0001",
+   "invoice_date": "2026-06-20",
+   "due_date": "2026-07-20",
+   "vendor_name": "Boase, Bath and Kari",
+   "vendor_gstin": "24GVWPH4624O6ZN",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "928623824187",
+   "line_items": [
+    {
+     "description": "LED monitor",
+     "quantity": 6,
+     "unit_price": 1563.46,
+     "gst_rate": 5.0,
+     "amount": 9380.76
+    },
+    {
+     "description": "Office chair",
+     "quantity": 6,
+     "unit_price": 1852.76,
+     "gst_rate": 18.0,
+     "amount": 11116.56
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 13,
+     "unit_price": 3129.18,
+     "gst_rate": 18.0,
+     "amount": 40679.34
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 19,
+     "unit_price": 14923.8,
+     "gst_rate": 5.0,
+     "amount": 283552.2
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 14,
+     "unit_price": 16485.72,
+     "gst_rate": 40.0,
+     "amount": 230800.08
+    }
+   ],
+   "taxable_value": 575528.94,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 116289.94,
+   "total": 691818.88
+  },
+  "INV-0002": {
+   "invoice_number": "V015-2026-0002",
+   "invoice_date": "2027-02-03",
+   "due_date": "2027-03-05",
+   "vendor_name": "Memon, Pathak and Handa",
+   "vendor_gstin": "33WJMFU5787D4ZL",
+   "vendor_state": "Tamil Nadu",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "169684544463",
+   "line_items": [
+    {
+     "description": "Cleaning service",
+     "quantity": 1,
+     "unit_price": 11538.4,
+     "gst_rate": 5.0,
+     "amount": 11538.4
+    }
+   ],
+   "taxable_value": 11538.4,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 576.92,
+   "total": 12115.32
+  },
+  "INV-0003": {
+   "invoice_number": "V004-2026-0003",
+   "invoice_date": "2026-04-30",
+   "due_date": "2026-05-30",
+   "vendor_name": "Balan Inc",
+   "vendor_gstin": "36DLLFI0781M2Z6",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "424493543665",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 9,
+     "unit_price": 3441.55,
+     "gst_rate": 5.0,
+     "amount": 30973.95
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 8,
+     "unit_price": 9332.75,
+     "gst_rate": 18.0,
+     "amount": 74662.0
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 18,
+     "unit_price": 17632.97,
+     "gst_rate": 40.0,
+     "amount": 317393.46
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 1,
+     "unit_price": 16746.4,
+     "gst_rate": 18.0,
+     "amount": 16746.4
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 4,
+     "unit_price": 23482.41,
+     "gst_rate": 18.0,
+     "amount": 93929.64
+    }
+   ],
+   "taxable_value": 533705.45,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 161866.93,
+   "total": 695572.38
+  },
+  "INV-0004": {
+   "invoice_number": "V015-2026-0004",
+   "invoice_date": "2026-05-24",
+   "due_date": "2026-06-23",
+   "vendor_name": "Memon, Pathak and Handa",
+   "vendor_gstin": "33WJMFU5787D4ZL",
+   "vendor_state": "Tamil Nadu",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "169684544463",
+   "line_items": [
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 18,
+     "unit_price": 4012.88,
+     "gst_rate": 40.0,
+     "amount": 72231.84
+    }
+   ],
+   "taxable_value": 72231.84,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 28892.74,
+   "total": 101124.58
+  },
+  "INV-0005": {
+   "invoice_number": "V012-2026-0005",
+   "invoice_date": "2026-04-12",
+   "due_date": "2026-05-12",
+   "vendor_name": "Parmer LLC",
+   "vendor_gstin": "24QYFFD4893E6Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "279368618081",
+   "line_items": [
+    {
+     "description": "Security audit",
+     "quantity": 7,
+     "unit_price": 17234.3,
+     "gst_rate": 18.0,
+     "amount": 120640.1
+    },
+    {
+     "description": "Security audit",
+     "quantity": 17,
+     "unit_price": 12290.02,
+     "gst_rate": 5.0,
+     "amount": 208930.34
+    },
+    {
+     "description": "Security audit",
+     "quantity": 3,
+     "unit_price": 15911.97,
+     "gst_rate": 18.0,
+     "amount": 47735.91
+    }
+   ],
+   "taxable_value": 377306.35,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 40754.2,
+   "total": 418060.55
+  },
+  "INV-0006": {
+   "invoice_number": "V006-2026-0006",
+   "invoice_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 9,
+     "unit_price": 4165.31,
+     "gst_rate": 40.0,
+     "amount": 37487.79
+    },
+    {
+     "description": "Office chair",
+     "quantity": 14,
+     "unit_price": 14088.54,
+     "gst_rate": 5.0,
+     "amount": 197239.56
+    }
+   ],
+   "taxable_value": 234727.35,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 24857.09,
+   "total": 259584.44
+  },
+  "INV-0007": {
+   "invoice_number": "V015-2026-0007",
+   "invoice_date": "2026-06-18",
+   "due_date": "2026-07-18",
+   "vendor_name": "Memon, Pathak and Handa",
+   "vendor_gstin": "33WJMFU5787D4ZL",
+   "vendor_state": "Tamil Nadu",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "169684544463",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 18,
+     "unit_price": 1045.3,
+     "gst_rate": 40.0,
+     "amount": 18815.4
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 18,
+     "unit_price": 3830.13,
+     "gst_rate": 5.0,
+     "amount": 68942.34
+    }
+   ],
+   "taxable_value": 87757.74,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 10973.28,
+   "total": 98731.02
+  },
+  "INV-0008": {
+   "invoice_number": "V006-2026-0008",
+   "invoice_date": "2026-06-30",
+   "due_date": "2026-07-30",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 12,
+     "unit_price": 5370.4,
+     "gst_rate": 5.0,
+     "amount": 64444.8
+    }
+   ],
+   "taxable_value": 64444.8,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 3222.24,
+   "total": 67667.04
+  },
+  "INV-0009": {
+   "invoice_number": "V013-2026-0009",
+   "invoice_date": "2026-07-07",
+   "due_date": "2026-08-06",
+   "vendor_name": "Lalla, Bassi and Sharaf",
+   "vendor_gstin": "27TKPCD5430H2ZD",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "903526763113",
+   "line_items": [
+    {
+     "description": "Air conditioner service",
+     "quantity": 14,
+     "unit_price": 24349.85,
+     "gst_rate": 18.0,
+     "amount": 340897.9
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 8,
+     "unit_price": 21635.45,
+     "gst_rate": 18.0,
+     "amount": 173083.6
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 14,
+     "unit_price": 765.94,
+     "gst_rate": 18.0,
+     "amount": 10723.16
+    },
+    {
+     "description": "Security audit",
+     "quantity": 14,
+     "unit_price": 20085.54,
+     "gst_rate": 18.0,
+     "amount": 281197.56
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 9,
+     "unit_price": 4106.07,
+     "gst_rate": 5.0,
+     "amount": 36954.63
+    }
+   ],
+   "taxable_value": 842856.85,
+   "cgst": 73455.07,
+   "sgst": 73455.07,
+   "igst": 0.0,
+   "total": 989766.99
+  },
+  "INV-0010": {
+   "invoice_number": "V014-2026-0010",
+   "invoice_date": "2026-06-29",
+   "due_date": "2026-07-29",
+   "vendor_name": "Dash, Radhakrishnan and Brar",
+   "vendor_gstin": "19CYRCE7824Q7ZY",
+   "vendor_state": "West Bengal",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "336070141120",
+   "line_items": [
+    {
+     "description": "Security audit",
+     "quantity": 16,
+     "unit_price": 5677.48,
+     "gst_rate": 18.0,
+     "amount": 90839.68
+    }
+   ],
+   "taxable_value": 90839.68,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 16351.14,
+   "total": 107190.82
+  },
+  "INV-0011": {
+   "invoice_number": "V005-2026-0011",
+   "invoice_date": "2026-06-29",
+   "due_date": "2026-07-29",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 8,
+     "unit_price": 738.06,
+     "gst_rate": 18.0,
+     "amount": 5904.48
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 7073.29,
+     "gst_rate": 18.0,
+     "amount": 77806.19
+    }
+   ],
+   "taxable_value": 83710.67,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 15067.92,
+   "total": 98778.59
+  },
+  "INV-0012": {
+   "invoice_number": "V011-2026-0012",
+   "invoice_date": "2026-07-08",
+   "due_date": "2026-08-07",
+   "vendor_name": "Chanda Group",
+   "vendor_gstin": "27VXDFR4514N3Z0",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "735223535913",
+   "line_items": [
+    {
+     "description": "Security audit",
+     "quantity": 13,
+     "unit_price": 17036.03,
+     "gst_rate": 40.0,
+     "amount": 221468.39
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 23490.04,
+     "gst_rate": 18.0,
+     "amount": 258390.44
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 6,
+     "unit_price": 14577.65,
+     "gst_rate": 5.0,
+     "amount": 87465.9
+    },
+    {
+     "description": "Software licence",
+     "quantity": 4,
+     "unit_price": 14974.8,
+     "gst_rate": 18.0,
+     "amount": 59899.2
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 14,
+     "unit_price": 15214.29,
+     "gst_rate": 5.0,
+     "amount": 213000.06
+    }
+   ],
+   "taxable_value": 840223.99,
+   "cgst": 80451.4,
+   "sgst": 80451.4,
+   "igst": 0.0,
+   "total": 1001126.79
+  },
+  "INV-0013": {
+   "invoice_number": "V004-2026-0013",
+   "invoice_date": "2026-09-07",
+   "due_date": "2026-10-07",
+   "vendor_name": "Balan Inc",
+   "vendor_gstin": "36DLLFI0781M2Z6",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "424493543665",
+   "line_items": [
+    {
+     "description": "Laptop stand",
+     "quantity": 2,
+     "unit_price": 17763.31,
+     "gst_rate": 40.0,
+     "amount": 35526.62
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 18,
+     "unit_price": 17218.4,
+     "gst_rate": 18.0,
+     "amount": 309931.2
+    },
+    {
+     "description": "Training session",
+     "quantity": 12,
+     "unit_price": 10867.74,
+     "gst_rate": 18.0,
+     "amount": 130412.88
+    }
+   ],
+   "taxable_value": 475870.7,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 93472.58,
+   "total": 569343.28
+  },
+  "INV-0014": {
+   "invoice_number": "V006-2026-0014",
+   "invoice_date": "2026-06-23",
+   "due_date": "2026-07-23",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Training session",
+     "quantity": 10,
+     "unit_price": 12751.99,
+     "gst_rate": 18.0,
+     "amount": 127519.9
+    }
+   ],
+   "taxable_value": 127519.9,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 22953.58,
+   "total": 150473.48
+  },
+  "INV-0015": {
+   "invoice_number": "V007-2026-0015",
+   "invoice_date": "2026-05-24",
+   "due_date": "2026-06-23",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Consulting hours",
+     "quantity": 18,
+     "unit_price": 3313.1,
+     "gst_rate": 18.0,
+     "amount": 59635.8
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 6,
+     "unit_price": 15445.55,
+     "gst_rate": 18.0,
+     "amount": 92673.3
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 18,
+     "unit_price": 20868.07,
+     "gst_rate": 18.0,
+     "amount": 375625.26
+    }
+   ],
+   "taxable_value": 527934.36,
+   "cgst": 47514.09,
+   "sgst": 47514.09,
+   "igst": 0.0,
+   "total": 622962.54
+  },
+  "INV-0016": {
+   "invoice_number": "V007-2026-0016",
+   "invoice_date": "2026-04-07",
+   "due_date": "2026-05-07",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 20,
+     "unit_price": 16419.43,
+     "gst_rate": 18.0,
+     "amount": 328388.6
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 15,
+     "unit_price": 16939.34,
+     "gst_rate": 18.0,
+     "amount": 254090.1
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 6,
+     "unit_price": 16522.44,
+     "gst_rate": 40.0,
+     "amount": 99134.64
+    },
+    {
+     "description": "Security audit",
+     "quantity": 20,
+     "unit_price": 8479.43,
+     "gst_rate": 18.0,
+     "amount": 169588.6
+    },
+    {
+     "description": "Network cable",
+     "quantity": 10,
+     "unit_price": 5732.32,
+     "gst_rate": 18.0,
+     "amount": 57323.2
+    }
+   ],
+   "taxable_value": 908525.14,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 185344.15,
+   "total": 1093869.29
+  },
+  "INV-0017": {
+   "invoice_number": "V001-2026-0017",
+   "invoice_date": "2026-05-20",
+   "due_date": "2026-06-19",
+   "vendor_name": "Choudhury, Bakshi and Maharaj",
+   "vendor_gstin": "29AXICH2181S7ZB",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "130201276659",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 16,
+     "unit_price": 15340.16,
+     "gst_rate": 5.0,
+     "amount": 245442.56
+    },
+    {
+     "description": "Training session",
+     "quantity": 15,
+     "unit_price": 10448.86,
+     "gst_rate": 40.0,
+     "amount": 156732.9
+    }
+   ],
+   "taxable_value": 402175.46,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 74965.29,
+   "total": 477140.75
+  },
+  "INV-0018": {
+   "invoice_number": "V004-2026-0013",
+   "invoice_date": "2026-09-18",
+   "due_date": "2026-10-18",
+   "vendor_name": "Balan Inc",
+   "vendor_gstin": "36DLLFI0781M2Z6",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "424493543665",
+   "line_items": [
+    {
+     "description": "Printer paper (box)",
+     "quantity": 16,
+     "unit_price": 10081.37,
+     "gst_rate": 5.0,
+     "amount": 161301.92
+    },
+    {
+     "description": "Network cable",
+     "quantity": 4,
+     "unit_price": 19493.75,
+     "gst_rate": 18.0,
+     "amount": 77975.0
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 17,
+     "unit_price": 11694.06,
+     "gst_rate": 18.0,
+     "amount": 198799.02
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 4,
+     "unit_price": 11493.08,
+     "gst_rate": 18.0,
+     "amount": 45972.32
+    }
+   ],
+   "taxable_value": 484048.26,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 66159.44,
+   "total": 550207.7
+  },
+  "INV-0019": {
+   "invoice_number": "V009-2026-0019",
+   "invoice_date": "2026-07-22",
+   "due_date": "2026-08-21",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 11,
+     "unit_price": 23758.48,
+     "gst_rate": 40.0,
+     "amount": 261343.28
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 17,
+     "unit_price": 10754.51,
+     "gst_rate": 18.0,
+     "amount": 182826.67
+    },
+    {
+     "description": "Courier service",
+     "quantity": 6,
+     "unit_price": 18629.84,
+     "gst_rate": 18.0,
+     "amount": 111779.04
+    },
+    {
+     "description": "Security audit",
+     "quantity": 9,
+     "unit_price": 18831.65,
+     "gst_rate": 18.0,
+     "amount": 169484.85
+    },
+    {
+     "description": "Network cable",
+     "quantity": 17,
+     "unit_price": 12192.24,
+     "gst_rate": 18.0,
+     "amount": 207268.08
+    }
+   ],
+   "taxable_value": 932701.92,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 225381.87,
+   "total": 1158083.79
+  },
+  "INV-0020": {
+   "invoice_number": "V002-2026-0020",
+   "invoice_date": "2026-07-14",
+   "due_date": "2026-08-13",
+   "vendor_name": "Kapoor and Sons",
+   "vendor_gstin": "29GHQFA8386H8ZY",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "407473554860",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 8,
+     "unit_price": 6902.12,
+     "gst_rate": 40.0,
+     "amount": 55216.96
+    },
+    {
+     "description": "Network cable",
+     "quantity": 3,
+     "unit_price": 3588.6,
+     "gst_rate": 18.0,
+     "amount": 10765.8
+    },
+    {
+     "description": "Office chair",
+     "quantity": 5,
+     "unit_price": 17704.52,
+     "gst_rate": 18.0,
+     "amount": 88522.6
+    }
+   ],
+   "taxable_value": 154505.36,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 39958.7,
+   "total": 194464.06
+  },
+  "INV-0021": {
+   "invoice_number": "V006-2026-0021",
+   "invoice_date": "2026-05-27",
+   "due_date": "2026-06-26",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 15,
+     "unit_price": 10481.99,
+     "gst_rate": 18.0,
+     "amount": 157229.85
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 13,
+     "unit_price": 22635.24,
+     "gst_rate": 5.0,
+     "amount": 294258.12
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 19,
+     "unit_price": 9602.47,
+     "gst_rate": 18.0,
+     "amount": 182446.93
+    },
+    {
+     "description": "Security audit",
+     "quantity": 10,
+     "unit_price": 18873.86,
+     "gst_rate": 18.0,
+     "amount": 188738.6
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 18,
+     "unit_price": 18725.76,
+     "gst_rate": 40.0,
+     "amount": 337063.68
+    }
+   ],
+   "taxable_value": 1159737.18,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 244653.15,
+   "total": 1404390.33
+  },
+  "INV-0022": {
+   "invoice_number": "V008-2026-0022",
+   "invoice_date": "2026-10-03",
+   "due_date": "2026-11-02",
+   "vendor_name": "Ahuja-Dutta",
+   "vendor_gstin": "29GSWPG7672I3ZL",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "917103043320",
+   "line_items": [
+    {
+     "description": "Laptop stand",
+     "quantity": 9,
+     "unit_price": 10980.52,
+     "gst_rate": 18.0,
+     "amount": 98824.68
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 11,
+     "unit_price": 16771.51,
+     "gst_rate": 18.0,
+     "amount": 184486.61
+    }
+   ],
+   "taxable_value": 283311.29,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 50996.03,
+   "total": 334307.32
+  },
+  "INV-0023": {
+   "invoice_number": "V003-2026-0023",
+   "invoice_date": "2026-05-25",
+   "due_date": "2026-06-24",
+   "vendor_name": "Chaudry, Chahal and Sami",
+   "vendor_gstin": "27YZFFN5423Y6Z4",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "199223237613",
+   "line_items": [
+    {
+     "description": "LED monitor",
+     "quantity": 5,
+     "unit_price": 24520.94,
+     "gst_rate": 5.0,
+     "amount": 122604.7
+    },
+    {
+     "description": "Training session",
+     "quantity": 13,
+     "unit_price": 14858.54,
+     "gst_rate": 5.0,
+     "amount": 193161.02
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 3,
+     "unit_price": 16122.33,
+     "gst_rate": 18.0,
+     "amount": 48366.99
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 6,
+     "unit_price": 1399.57,
+     "gst_rate": 18.0,
+     "amount": 8397.42
+    }
+   ],
+   "taxable_value": 372530.13,
+   "cgst": 13002.94,
+   "sgst": 13002.94,
+   "igst": 0.0,
+   "total": 398536.01
+  },
+  "INV-0024": {
+   "invoice_number": "V008-2026-0024",
+   "invoice_date": "2026-05-28",
+   "due_date": "2026-06-27",
+   "vendor_name": "Ahuja-Dutta",
+   "vendor_gstin": "29GSWPG7672I3ZL",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "917103043320",
+   "line_items": [
+    {
+     "description": "Consulting hours",
+     "quantity": 11,
+     "unit_price": 19066.56,
+     "gst_rate": 18.0,
+     "amount": 209732.16
+    },
+    {
+     "description": "Office chair",
+     "quantity": 14,
+     "unit_price": 6418.95,
+     "gst_rate": 18.0,
+     "amount": 89865.3
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 1,
+     "unit_price": 18763.25,
+     "gst_rate": 18.0,
+     "amount": 18763.25
+    }
+   ],
+   "taxable_value": 318360.71,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 57647.49,
+   "total": 376008.2
+  },
+  "INV-0025": {
+   "invoice_number": "V013-2026-0025",
+   "invoice_date": "2026-09-07",
+   "due_date": "2026-10-07",
+   "vendor_name": "Lalla, Bassi and Sharaf",
+   "vendor_gstin": "27TKPCD5430H2ZD",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "903526763113",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 1,
+     "unit_price": 23747.85,
+     "gst_rate": 5.0,
+     "amount": 23747.85
+    }
+   ],
+   "taxable_value": 23747.85,
+   "cgst": 593.7,
+   "sgst": 593.7,
+   "igst": 0.0,
+   "total": 24935.25
+  },
+  "INV-0026": {
+   "invoice_number": "V003-2026-0026",
+   "invoice_date": "2026-05-13",
+   "due_date": "2026-06-12",
+   "vendor_name": "Chaudry, Chahal and Sami",
+   "vendor_gstin": "27YZFFN5423Y6Z4",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "199223237613",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 5,
+     "unit_price": 11917.99,
+     "gst_rate": 40.0,
+     "amount": 59589.95
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 7,
+     "unit_price": 11706.09,
+     "gst_rate": 18.0,
+     "amount": 81942.63
+    }
+   ],
+   "taxable_value": 141532.58,
+   "cgst": 19292.83,
+   "sgst": 19292.83,
+   "igst": 0.0,
+   "total": 180118.24
+  },
+  "INV-0027": {
+   "invoice_number": "V010-2026-0027",
+   "invoice_date": "2026-05-01",
+   "due_date": "2026-05-31",
+   "vendor_name": "Kale LLC",
+   "vendor_gstin": "29EUFFN9166T8ZM",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "377150435753",
+   "line_items": [
+    {
+     "description": "Printer paper (box)",
+     "quantity": 4,
+     "unit_price": 19478.13,
+     "gst_rate": 18.0,
+     "amount": 77912.52
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 4,
+     "unit_price": 14530.32,
+     "gst_rate": 40.0,
+     "amount": 58121.28
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 13,
+     "unit_price": 10006.86,
+     "gst_rate": 18.0,
+     "amount": 130089.18
+    },
+    {
+     "description": "Security audit",
+     "quantity": 3,
+     "unit_price": 14863.63,
+     "gst_rate": 18.0,
+     "amount": 44590.89
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 4,
+     "unit_price": 17475.25,
+     "gst_rate": 40.0,
+     "amount": 69901.0
+    }
+   ],
+   "taxable_value": 380614.87,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 96675.58,
+   "total": 477290.45
+  },
+  "INV-0028": {
+   "invoice_number": "V013-2026-0028",
+   "invoice_date": "2026-09-14",
+   "due_date": "2026-10-14",
+   "vendor_name": "Lalla, Bassi and Sharaf",
+   "vendor_gstin": "27TKPCD5430H2ZD",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "903526763113",
+   "line_items": [
+    {
+     "description": "Consulting hours",
+     "quantity": 2,
+     "unit_price": 8778.01,
+     "gst_rate": 18.0,
+     "amount": 17556.02
+    },
+    {
+     "description": "Software licence",
+     "quantity": 3,
+     "unit_price": 12723.13,
+     "gst_rate": 5.0,
+     "amount": 38169.39
+    },
+    {
+     "description": "Office chair",
+     "quantity": 14,
+     "unit_price": 20584.92,
+     "gst_rate": 18.0,
+     "amount": 288188.88
+    },
+    {
+     "description": "Security audit",
+     "quantity": 12,
+     "unit_price": 15944.29,
+     "gst_rate": 18.0,
+     "amount": 191331.48
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 5,
+     "unit_price": 10971.86,
+     "gst_rate": 40.0,
+     "amount": 54859.3
+    }
+   ],
+   "taxable_value": 590105.07,
+   "cgst": 56662.97,
+   "sgst": 56662.97,
+   "igst": 0.0,
+   "total": 703431.01
+  },
+  "INV-0029": {
+   "invoice_number": "V005-2026-0029",
+   "invoice_date": "2026-05-17",
+   "due_date": "2026-06-16",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 18,
+     "unit_price": 19399.84,
+     "gst_rate": 18.0,
+     "amount": 349197.12
+    },
+    {
+     "description": "Security audit",
+     "quantity": 19,
+     "unit_price": 6819.63,
+     "gst_rate": 18.0,
+     "amount": 129572.97
+    },
+    {
+     "description": "Courier service",
+     "quantity": 3,
+     "unit_price": 7081.37,
+     "gst_rate": 18.0,
+     "amount": 21244.11
+    },
+    {
+     "description": "Training session",
+     "quantity": 15,
+     "unit_price": 14310.76,
+     "gst_rate": 18.0,
+     "amount": 214661.4
+    },
+    {
+     "description": "Security audit",
+     "quantity": 11,
+     "unit_price": 863.19,
+     "gst_rate": 18.0,
+     "amount": 9495.09
+    }
+   ],
+   "taxable_value": 724170.69,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 130620.12,
+   "total": 854790.81
+  },
+  "INV-0030": {
+   "invoice_number": "V006-2026-0030",
+   "invoice_date": "2026-10-12",
+   "due_date": "2026-11-11",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Cleaning service",
+     "quantity": 11,
+     "unit_price": 7099.51,
+     "gst_rate": 18.0,
+     "amount": 78094.61
+    },
+    {
+     "description": "Network cable",
+     "quantity": 18,
+     "unit_price": 402.26,
+     "gst_rate": 5.0,
+     "amount": 7240.68
+    },
+    {
+     "description": "Courier service",
+     "quantity": 8,
+     "unit_price": 18043.86,
+     "gst_rate": 40.0,
+     "amount": 144350.88
+    }
+   ],
+   "taxable_value": 229686.17,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 72159.42,
+   "total": 301845.59
+  },
+  "INV-0031": {
+   "invoice_number": "V004-2026-0031",
+   "invoice_date": "2026-06-24",
+   "due_date": "2026-07-24",
+   "vendor_name": "Balan Inc",
+   "vendor_gstin": "36DLLFI0781M2Z6",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "424493543665",
+   "line_items": [
+    {
+     "description": "Laptop stand",
+     "quantity": 16,
+     "unit_price": 11287.14,
+     "gst_rate": 5.0,
+     "amount": 180594.24
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 10,
+     "unit_price": 5656.67,
+     "gst_rate": 18.0,
+     "amount": 56566.7
+    },
+    {
+     "description": "Software licence",
+     "quantity": 10,
+     "unit_price": 16649.41,
+     "gst_rate": 18.0,
+     "amount": 166494.1
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 18,
+     "unit_price": 13343.41,
+     "gst_rate": 40.0,
+     "amount": 240181.38
+    }
+   ],
+   "taxable_value": 643836.42,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 145253.21,
+   "total": 789089.63
+  },
+  "INV-0032": {
+   "invoice_number": "V006-2026-0032",
+   "invoice_date": "2026-08-31",
+   "due_date": "2026-09-30",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 9,
+     "unit_price": 7769.58,
+     "gst_rate": 5.0,
+     "amount": 69926.22
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 7,
+     "unit_price": 7991.37,
+     "gst_rate": 40.0,
+     "amount": 55939.59
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 6,
+     "unit_price": 4909.79,
+     "gst_rate": 18.0,
+     "amount": 29458.74
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 9,
+     "unit_price": 18155.94,
+     "gst_rate": 40.0,
+     "amount": 163403.46
+    }
+   ],
+   "taxable_value": 318728.01,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 96536.1,
+   "total": 415264.11
+  },
+  "INV-0033": {
+   "invoice_number": "V005-2026-0033",
+   "invoice_date": "2026-06-17",
+   "due_date": "2026-07-17",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 7,
+     "unit_price": 7511.72,
+     "gst_rate": 18.0,
+     "amount": 52582.04
+    }
+   ],
+   "taxable_value": 52582.04,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 9464.77,
+   "total": 62046.81
+  },
+  "INV-0034": {
+   "invoice_number": "V006-2026-0006",
+   "invoice_date": "2026-04-30",
+   "due_date": "2026-05-30",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Laptop stand",
+     "quantity": 5,
+     "unit_price": 6966.64,
+     "gst_rate": 40.0,
+     "amount": 34833.2
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 10,
+     "unit_price": 17480.82,
+     "gst_rate": 18.0,
+     "amount": 174808.2
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 4,
+     "unit_price": 21837.09,
+     "gst_rate": 18.0,
+     "amount": 87348.36
+    },
+    {
+     "description": "Software licence",
+     "quantity": 16,
+     "unit_price": 12046.05,
+     "gst_rate": 18.0,
+     "amount": 192736.8
+    },
+    {
+     "description": "Security audit",
+     "quantity": 2,
+     "unit_price": 6424.09,
+     "gst_rate": 18.0,
+     "amount": 12848.18
+    }
+   ],
+   "taxable_value": 502574.74,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 98126.76,
+   "total": 600701.5
+  },
+  "INV-0035": {
+   "invoice_number": "V007-2026-0035",
+   "invoice_date": "2026-05-28",
+   "due_date": "2026-06-27",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Training session",
+     "quantity": 3,
+     "unit_price": 14488.98,
+     "gst_rate": 5.0,
+     "amount": 43466.94
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 5,
+     "unit_price": 3857.56,
+     "gst_rate": 18.0,
+     "amount": 19287.8
+    },
+    {
+     "description": "Office chair",
+     "quantity": 3,
+     "unit_price": 24848.87,
+     "gst_rate": 40.0,
+     "amount": 74546.61
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 14,
+     "unit_price": 15216.99,
+     "gst_rate": 40.0,
+     "amount": 213037.86
+    }
+   ],
+   "taxable_value": 350339.21,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 120678.94,
+   "total": 471018.15
+  },
+  "INV-0036": {
+   "invoice_number": "V013-2026-0036",
+   "invoice_date": "2026-05-11",
+   "due_date": "2026-06-10",
+   "vendor_name": "Lalla, Bassi and Sharaf",
+   "vendor_gstin": "27TKPCD5430H2ZD",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "903526763113",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 13,
+     "unit_price": 11345.28,
+     "gst_rate": 18.0,
+     "amount": 147488.64
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 19,
+     "unit_price": 24752.28,
+     "gst_rate": 40.0,
+     "amount": 470293.32
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 20,
+     "unit_price": 1646.72,
+     "gst_rate": 5.0,
+     "amount": 32934.4
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 7,
+     "unit_price": 15694.05,
+     "gst_rate": 5.0,
+     "amount": 109858.35
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 6,
+     "unit_price": 6110.65,
+     "gst_rate": 5.0,
+     "amount": 36663.9
+    }
+   ],
+   "taxable_value": 797238.61,
+   "cgst": 111819.06,
+   "sgst": 111819.06,
+   "igst": 0.0,
+   "total": 1020876.73
+  },
+  "INV-0037": {
+   "invoice_number": "V001-2026-0037",
+   "invoice_date": "2026-04-30",
+   "due_date": "2026-05-30",
+   "vendor_name": "Choudhury, Bakshi and Maharaj",
+   "vendor_gstin": "29AXICH2181S7ZB",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "130201276659",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 15,
+     "unit_price": 17280.87,
+     "gst_rate": 18.0,
+     "amount": 259213.05
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 2,
+     "unit_price": 5902.18,
+     "gst_rate": 18.0,
+     "amount": 11804.36
+    },
+    {
+     "description": "Network cable",
+     "quantity": 15,
+     "unit_price": 1918.82,
+     "gst_rate": 18.0,
+     "amount": 28782.3
+    },
+    {
+     "description": "Network cable",
+     "quantity": 19,
+     "unit_price": 16580.4,
+     "gst_rate": 18.0,
+     "amount": 315027.6
+    }
+   ],
+   "taxable_value": 614827.31,
+   "cgst": 55334.46,
+   "sgst": 55334.46,
+   "igst": 0.0,
+   "total": 725496.23
+  },
+  "INV-0038": {
+   "invoice_number": "V009-2026-0038",
+   "invoice_date": "2026-08-31",
+   "due_date": "2026-09-30",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Security audit",
+     "quantity": 5,
+     "unit_price": 22724.02,
+     "gst_rate": 18.0,
+     "amount": 113620.1
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 3,
+     "unit_price": 1632.01,
+     "gst_rate": 18.0,
+     "amount": 4896.03
+    }
+   ],
+   "taxable_value": 118516.13,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 21332.9,
+   "total": 140623.09
+  },
+  "INV-0039": {
+   "invoice_number": "V010-2026-0039",
+   "invoice_date": "2026-07-20",
+   "due_date": "2026-08-19",
+   "vendor_name": "Kale LLC",
+   "vendor_gstin": "29EUFFN9166T8ZM",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "455342117469",
+   "line_items": [
+    {
+     "description": "Air conditioner service",
+     "quantity": 15,
+     "unit_price": 3240.19,
+     "gst_rate": 18.0,
+     "amount": 48602.85
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 13,
+     "unit_price": 23575.5,
+     "gst_rate": 40.0,
+     "amount": 306481.5
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 16,
+     "unit_price": 11028.31,
+     "gst_rate": 5.0,
+     "amount": 176452.96
+    }
+   ],
+   "taxable_value": 531537.31,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 140163.76,
+   "total": 671701.07
+  },
+  "INV-0040": {
+   "invoice_number": "V010-2026-0040",
+   "invoice_date": "2026-07-30",
+   "due_date": "2026-08-29",
+   "vendor_name": "Kale LLC",
+   "vendor_gstin": "29EUFFN9166T8ZM",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "377150435753",
+   "line_items": [
+    {
+     "description": "Training session",
+     "quantity": 1,
+     "unit_price": 2419.47,
+     "gst_rate": 40.0,
+     "amount": 2419.47
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 19,
+     "unit_price": 23777.04,
+     "gst_rate": 18.0,
+     "amount": 451763.76
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 19,
+     "unit_price": 1149.76,
+     "gst_rate": 18.0,
+     "amount": 21845.44
+    }
+   ],
+   "taxable_value": 476028.67,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 86217.44,
+   "total": 562246.11
+  },
+  "INV-0041": {
+   "invoice_number": "V009-2026-0041",
+   "invoice_date": "2026-06-13",
+   "due_date": "2026-07-13",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2ZS",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Cleaning service",
+     "quantity": 9,
+     "unit_price": 4660.01,
+     "gst_rate": 18.0,
+     "amount": 41940.09
+    },
+    {
+     "description": "Courier service",
+     "quantity": 16,
+     "unit_price": 24231.02,
+     "gst_rate": 18.0,
+     "amount": 387696.32
+    },
+    {
+     "description": "Training session",
+     "quantity": 14,
+     "unit_price": 8432.71,
+     "gst_rate": 5.0,
+     "amount": 118057.94
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 6,
+     "unit_price": 8345.62,
+     "gst_rate": 18.0,
+     "amount": 50073.72
+    }
+   ],
+   "taxable_value": 597768.07,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 92250.72,
+   "total": 690018.79
+  },
+  "INV-0042": {
+   "invoice_number": "V014-2026-0042",
+   "invoice_date": "2026-10-12",
+   "due_date": "2026-11-11",
+   "vendor_name": "Dash, Radhakrishnan and Brar",
+   "vendor_gstin": "19CYRCE7824Q7ZY",
+   "vendor_state": "West Bengal",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "336070141120",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 2,
+     "unit_price": 11452.42,
+     "gst_rate": 18.0,
+     "amount": 22904.84
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 11,
+     "unit_price": 3030.65,
+     "gst_rate": 18.0,
+     "amount": 33337.15
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 17,
+     "unit_price": 20649.44,
+     "gst_rate": 40.0,
+     "amount": 351040.48
+    },
+    {
+     "description": "Network cable",
+     "quantity": 15,
+     "unit_price": 10419.2,
+     "gst_rate": 40.0,
+     "amount": 156288.0
+    },
+    {
+     "description": "Courier service",
+     "quantity": 12,
+     "unit_price": 15622.45,
+     "gst_rate": 18.0,
+     "amount": 187469.4
+    }
+   ],
+   "taxable_value": 751039.87,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 246799.44,
+   "total": 997839.31
+  },
+  "INV-0043": {
+   "invoice_number": "V001-2026-0043",
+   "invoice_date": "2026-06-01",
+   "due_date": "2026-07-01",
+   "vendor_name": "Choudhury, Bakshi and Maharaj",
+   "vendor_gstin": "29AXICH2181S7ZB",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "130201276659",
+   "line_items": [
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 9,
+     "unit_price": 13798.11,
+     "gst_rate": 18.0,
+     "amount": 124182.99
+    },
+    {
+     "description": "Training session",
+     "quantity": 16,
+     "unit_price": 3167.44,
+     "gst_rate": 40.0,
+     "amount": 50679.04
+    }
+   ],
+   "taxable_value": 174862.03,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 42624.55,
+   "total": 217486.58
+  },
+  "INV-0044": {
+   "invoice_number": "V012-2026-0044",
+   "invoice_date": "2026-07-28",
+   "due_date": "2026-07-26",
+   "vendor_name": "Parmer LLC",
+   "vendor_gstin": "24QYFFD4893E6ZJ",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "279368618081",
+   "line_items": [
+    {
+     "description": "LED monitor",
+     "quantity": 10,
+     "unit_price": 13838.35,
+     "gst_rate": 18.0,
+     "amount": 138383.5
+    },
+    {
+     "description": "Security audit",
+     "quantity": 3,
+     "unit_price": 5733.81,
+     "gst_rate": 5.0,
+     "amount": 17201.43
+    }
+   ],
+   "taxable_value": 155584.93,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 25769.1,
+   "total": 181354.03
+  },
+  "INV-0045": {
+   "invoice_number": "V011-2026-0045",
+   "invoice_date": "2027-01-24",
+   "due_date": "2027-02-23",
+   "vendor_name": "Chanda Group",
+   "vendor_gstin": "27VXDFR4514N3Z0",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "101948728483",
+   "line_items": [
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 16,
+     "unit_price": 23326.43,
+     "gst_rate": 40.0,
+     "amount": 373222.88
+    },
+    {
+     "description": "Courier service",
+     "quantity": 9,
+     "unit_price": 10474.94,
+     "gst_rate": 18.0,
+     "amount": 94274.46
+    }
+   ],
+   "taxable_value": 467497.34,
+   "cgst": 83129.27,
+   "sgst": 83129.27,
+   "igst": 0.0,
+   "total": 633755.88
+  },
+  "INV-0046": {
+   "invoice_number": "V009-2026-0046",
+   "invoice_date": "2026-06-27",
+   "due_date": "2026-07-27",
+   "vendor_name": "Buch-Kaul",
+   "vendor_gstin": "24AJXPS9727R8ZJ",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "466554516218",
+   "line_items": [
+    {
+     "description": "Cleaning service",
+     "quantity": 13,
+     "unit_price": 4886.67,
+     "gst_rate": 40.0,
+     "amount": 63526.71
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 5,
+     "unit_price": 21621.07,
+     "gst_rate": 18.0,
+     "amount": 108105.35
+    }
+   ],
+   "taxable_value": 171632.06,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 44869.65,
+   "total": 216501.71
+  },
+  "INV-0047": {
+   "invoice_number": "V009-2026-0047",
+   "invoice_date": "2026-08-30",
+   "due_date": "2026-09-29",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 13,
+     "unit_price": 11465.31,
+     "gst_rate": 18.0,
+     "amount": 149049.03
+    },
+    {
+     "description": "Network cable",
+     "quantity": 8,
+     "unit_price": 14359.17,
+     "gst_rate": 18.0,
+     "amount": 114873.36
+    },
+    {
+     "description": "Courier service",
+     "quantity": 2,
+     "unit_price": 8056.68,
+     "gst_rate": 18.0,
+     "amount": 16113.36
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 13,
+     "unit_price": 24712.09,
+     "gst_rate": 18.0,
+     "amount": 321257.17
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 16,
+     "unit_price": 24125.89,
+     "gst_rate": 40.0,
+     "amount": 386014.24
+    }
+   ],
+   "taxable_value": 987307.16,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 262638.42,
+   "total": 1249945.58
+  },
+  "INV-0048": {
+   "invoice_number": "V006-2026-0048",
+   "invoice_date": "2026-10-02",
+   "due_date": "2026-11-01",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 15,
+     "unit_price": 2627.84,
+     "gst_rate": 5.0,
+     "amount": 39417.6
+    }
+   ],
+   "taxable_value": 39417.6,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 1970.88,
+   "total": 41388.48
+  },
+  "INV-0049": {
+   "invoice_number": "V003-2026-0049",
+   "invoice_date": "2026-08-17",
+   "due_date": "2026-09-16",
+   "vendor_name": "Chaudry, Chahal and Sami",
+   "vendor_gstin": "27YZFFN5423Y6Z4",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "199223237613",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 5,
+     "unit_price": 2009.48,
+     "gst_rate": 18.0,
+     "amount": 10047.4
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 11,
+     "unit_price": 15638.0,
+     "gst_rate": 5.0,
+     "amount": 172018.0
+    },
+    {
+     "description": "Security audit",
+     "quantity": 11,
+     "unit_price": 21330.68,
+     "gst_rate": 40.0,
+     "amount": 234637.48
+    },
+    {
+     "description": "Training session",
+     "quantity": 13,
+     "unit_price": 23860.37,
+     "gst_rate": 18.0,
+     "amount": 310184.81
+    }
+   ],
+   "taxable_value": 726887.69,
+   "cgst": 80048.85,
+   "sgst": 80048.85,
+   "igst": 0.0,
+   "total": 886985.39
+  },
+  "INV-0050": {
+   "invoice_number": "V001-2026-0050",
+   "invoice_date": "2026-06-02",
+   "due_date": "2026-07-02",
+   "vendor_name": "Choudhury, Bakshi and Maharaj",
+   "vendor_gstin": "29AXICH2181S7ZB",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "130201276659",
+   "line_items": [
+    {
+     "description": "Training session",
+     "quantity": 3,
+     "unit_price": 5984.04,
+     "gst_rate": 18.0,
+     "amount": 17952.12
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 8,
+     "unit_price": 18707.14,
+     "gst_rate": 5.0,
+     "amount": 149657.12
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 4,
+     "unit_price": 11175.41,
+     "gst_rate": 18.0,
+     "amount": 44701.64
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 1,
+     "unit_price": 1292.88,
+     "gst_rate": 5.0,
+     "amount": 1292.88
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 10,
+     "unit_price": 9057.81,
+     "gst_rate": 18.0,
+     "amount": 90578.1
+    }
+   ],
+   "taxable_value": 304181.86,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 35129.23,
+   "total": 339311.09
+  },
+  "INV-0051": {
+   "invoice_number": "V009-2026-0051",
+   "invoice_date": "2026-07-27",
+   "due_date": "2026-08-26",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Printer paper (box)",
+     "quantity": 19,
+     "unit_price": 17092.74,
+     "gst_rate": 18.0,
+     "amount": 324762.06
+    },
+    {
+     "description": "Security audit",
+     "quantity": 6,
+     "unit_price": 2112.36,
+     "gst_rate": 18.0,
+     "amount": 12674.16
+    },
+    {
+     "description": "Courier service",
+     "quantity": 20,
+     "unit_price": 17125.89,
+     "gst_rate": 40.0,
+     "amount": 342517.8
+    },
+    {
+     "description": "Training session",
+     "quantity": 5,
+     "unit_price": 5919.88,
+     "gst_rate": 18.0,
+     "amount": 29599.4
+    }
+   ],
+   "taxable_value": 709553.42,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 203073.53,
+   "total": 912626.95
+  },
+  "INV-0052": {
+   "invoice_number": "V005-2026-0052",
+   "invoice_date": "2026-05-11",
+   "due_date": "2026-06-10",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Training session",
+     "quantity": 15,
+     "unit_price": 22545.05,
+     "gst_rate": 40.0,
+     "amount": 338175.75
+    }
+   ],
+   "taxable_value": 338175.75,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 135270.3,
+   "total": 473446.05
+  },
+  "INV-0053": {
+   "invoice_number": "V002-2026-0053",
+   "invoice_date": "2026-09-27",
+   "due_date": "2026-10-27",
+   "vendor_name": "Kapoor and Sons",
+   "vendor_gstin": "29GHQFA8386H8ZY",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "407473554860",
+   "line_items": [
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 12,
+     "unit_price": 24693.14,
+     "gst_rate": 18.0,
+     "amount": 296317.68
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 9,
+     "unit_price": 11502.37,
+     "gst_rate": 18.0,
+     "amount": 103521.33
+    },
+    {
+     "description": "Office chair",
+     "quantity": 13,
+     "unit_price": 21355.39,
+     "gst_rate": 18.0,
+     "amount": 277620.07
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 13,
+     "unit_price": 14362.28,
+     "gst_rate": 18.0,
+     "amount": 186709.64
+    }
+   ],
+   "taxable_value": 864168.72,
+   "cgst": 77775.18,
+   "sgst": 77775.18,
+   "igst": 0.0,
+   "total": 1019719.08
+  },
+  "INV-0054": {
+   "invoice_number": "V005-2026-0054",
+   "invoice_date": "2026-09-03",
+   "due_date": "2026-10-03",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Cleaning service",
+     "quantity": 13,
+     "unit_price": 6970.84,
+     "gst_rate": 5.0,
+     "amount": 90620.92
+    }
+   ],
+   "taxable_value": 90620.92,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 4531.05,
+   "total": 95151.97
+  },
+  "INV-0055": {
+   "invoice_number": "V012-2026-0055",
+   "invoice_date": "2026-06-19",
+   "due_date": "2026-07-19",
+   "vendor_name": "Parmer LLC",
+   "vendor_gstin": "24QYFFD4893E6ZJ",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "279368618081",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 10,
+     "unit_price": 19427.16,
+     "gst_rate": 40.0,
+     "amount": 194271.6
+    },
+    {
+     "description": "Network cable",
+     "quantity": 12,
+     "unit_price": 5592.26,
+     "gst_rate": 40.0,
+     "amount": 67107.12
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 9,
+     "unit_price": 16992.45,
+     "gst_rate": 18.0,
+     "amount": 152932.05
+    },
+    {
+     "description": "Training session",
+     "quantity": 4,
+     "unit_price": 22599.58,
+     "gst_rate": 5.0,
+     "amount": 90398.32
+    }
+   ],
+   "taxable_value": 504709.09,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 136599.17,
+   "total": 641308.26
+  },
+  "INV-0056": {
+   "invoice_number": "V013-2026-0056",
+   "invoice_date": "2026-06-05",
+   "due_date": "2026-07-05",
+   "vendor_name": "Lalla, Bassi and Sharaf",
+   "vendor_gstin": "27TKPCD5430H2ZD",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "903526763113",
+   "line_items": [
+    {
+     "description": "Air conditioner service",
+     "quantity": 2,
+     "unit_price": 14552.41,
+     "gst_rate": 18.0,
+     "amount": 29104.82
+    },
+    {
+     "description": "Software licence",
+     "quantity": 3,
+     "unit_price": 22754.25,
+     "gst_rate": 18.0,
+     "amount": 68262.75
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 6,
+     "unit_price": 5139.75,
+     "gst_rate": 40.0,
+     "amount": 30838.5
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 12,
+     "unit_price": 13341.68,
+     "gst_rate": 18.0,
+     "amount": 160100.16
+    }
+   ],
+   "taxable_value": 288306.23,
+   "cgst": 29339.79,
+   "sgst": 29339.79,
+   "igst": 0.0,
+   "total": 346985.81
+  },
+  "INV-0057": {
+   "invoice_number": "V015-2026-0057",
+   "invoice_date": "2026-06-07",
+   "due_date": "2026-07-07",
+   "vendor_name": "Memon, Pathak and Handa",
+   "vendor_gstin": "33WJMFU5787D4ZL",
+   "vendor_state": "Tamil Nadu",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "169684544463",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 10,
+     "unit_price": 18702.0,
+     "gst_rate": 5.0,
+     "amount": 187020.0
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 15,
+     "unit_price": 24077.9,
+     "gst_rate": 18.0,
+     "amount": 361168.5
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 13,
+     "unit_price": 24186.65,
+     "gst_rate": 40.0,
+     "amount": 314426.45
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 12,
+     "unit_price": 2394.03,
+     "gst_rate": 5.0,
+     "amount": 28728.36
+    }
+   ],
+   "taxable_value": 891343.31,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 201568.33,
+   "total": 1092911.64
+  },
+  "INV-0058": {
+   "invoice_number": "V009-2026-0058",
+   "invoice_date": "2026-08-28",
+   "due_date": "2026-09-27",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Air conditioner service",
+     "quantity": 15,
+     "unit_price": 9309.35,
+     "gst_rate": 18.0,
+     "amount": 139640.25
+    }
+   ],
+   "taxable_value": 139640.25,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 25135.24,
+   "total": 164775.49
+  },
+  "INV-0059": {
+   "invoice_number": "V007-2026-0059",
+   "invoice_date": "2026-09-27",
+   "due_date": "2026-10-27",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 4,
+     "unit_price": 16919.69,
+     "gst_rate": 5.0,
+     "amount": 67678.76
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 20,
+     "unit_price": 22123.24,
+     "gst_rate": 18.0,
+     "amount": 442464.8
+    },
+    {
+     "description": "Office chair",
+     "quantity": 20,
+     "unit_price": 5650.97,
+     "gst_rate": 18.0,
+     "amount": 113019.4
+    }
+   ],
+   "taxable_value": 623162.96,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 103557.08,
+   "total": 726720.04
+  },
+  "INV-0060": {
+   "invoice_number": "V007-2026-0060",
+   "invoice_date": "2026-08-05",
+   "due_date": "2026-09-04",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Laptop stand",
+     "quantity": 5,
+     "unit_price": 1276.87,
+     "gst_rate": 18.0,
+     "amount": 6384.35
+    }
+   ],
+   "taxable_value": 6384.35,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 1149.18,
+   "total": 7533.53
+  },
+  "INV-0061": {
+   "invoice_number": "V002-2026-0061",
+   "invoice_date": "2026-07-26",
+   "due_date": "2026-08-25",
+   "vendor_name": "Kapoor and Sons",
+   "vendor_gstin": "29GHQFA8386H8ZY",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "407473554860",
+   "line_items": [
+    {
+     "description": "Printer paper (box)",
+     "quantity": 8,
+     "unit_price": 22198.39,
+     "gst_rate": 18.0,
+     "amount": 177587.12
+    }
+   ],
+   "taxable_value": 177587.12,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 31965.68,
+   "total": 209552.8
+  },
+  "INV-0062": {
+   "invoice_number": "V006-2026-0062",
+   "invoice_date": "2026-08-18",
+   "due_date": "2026-09-17",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Air conditioner service",
+     "quantity": 14,
+     "unit_price": 14745.41,
+     "gst_rate": 18.0,
+     "amount": 206435.74
+    },
+    {
+     "description": "Security audit",
+     "quantity": 14,
+     "unit_price": 16424.81,
+     "gst_rate": 18.0,
+     "amount": 229947.34
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 20,
+     "unit_price": 10291.68,
+     "gst_rate": 5.0,
+     "amount": 205833.6
+    },
+    {
+     "description": "Courier service",
+     "quantity": 12,
+     "unit_price": 5549.15,
+     "gst_rate": 18.0,
+     "amount": 66589.8
+    },
+    {
+     "description": "Training session",
+     "quantity": 12,
+     "unit_price": 2618.96,
+     "gst_rate": 18.0,
+     "amount": 31427.52
+    }
+   ],
+   "taxable_value": 740234.0,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 106483.75,
+   "total": 846717.75
+  },
+  "INV-0063": {
+   "invoice_number": "V015-2026-0063",
+   "invoice_date": "2026-05-03",
+   "due_date": "2026-04-20",
+   "vendor_name": "Memon, Pathak and Handa",
+   "vendor_gstin": "33WJMFU5787D4ZL",
+   "vendor_state": "Tamil Nadu",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "169684544463",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 2,
+     "unit_price": 10043.77,
+     "gst_rate": 5.0,
+     "amount": 20087.54
+    },
+    {
+     "description": "Network cable",
+     "quantity": 15,
+     "unit_price": 2428.08,
+     "gst_rate": 40.0,
+     "amount": 36421.2
+    },
+    {
+     "description": "Software licence",
+     "quantity": 1,
+     "unit_price": 1406.88,
+     "gst_rate": 18.0,
+     "amount": 1406.88
+    }
+   ],
+   "taxable_value": 57915.62,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 15826.1,
+   "total": 73741.72
+  },
+  "INV-0064": {
+   "invoice_number": "V010-2026-0064",
+   "invoice_date": "2026-06-24",
+   "due_date": "2026-06-11",
+   "vendor_name": "Kale LLC",
+   "vendor_gstin": "29EUFFN9166T8ZM",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "377150435753",
+   "line_items": [
+    {
+     "description": "LED monitor",
+     "quantity": 3,
+     "unit_price": 20770.97,
+     "gst_rate": 18.0,
+     "amount": 62312.91
+    },
+    {
+     "description": "Security audit",
+     "quantity": 19,
+     "unit_price": 5516.39,
+     "gst_rate": 18.0,
+     "amount": 104811.41
+    }
+   ],
+   "taxable_value": 167124.32,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 30082.38,
+   "total": 197206.7
+  },
+  "INV-0065": {
+   "invoice_number": "V003-2026-0065",
+   "invoice_date": "2026-04-30",
+   "due_date": "2026-05-30",
+   "vendor_name": "Chaudry, Chahal and Sami",
+   "vendor_gstin": "27YZFFN5423Y6Z4",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "199223237613",
+   "line_items": [
+    {
+     "description": "Printer paper (box)",
+     "quantity": 1,
+     "unit_price": 7040.28,
+     "gst_rate": 18.0,
+     "amount": 7040.28
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 18,
+     "unit_price": 6378.76,
+     "gst_rate": 5.0,
+     "amount": 114817.68
+    },
+    {
+     "description": "Software licence",
+     "quantity": 1,
+     "unit_price": 3425.31,
+     "gst_rate": 18.0,
+     "amount": 3425.31
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 19,
+     "unit_price": 8195.72,
+     "gst_rate": 18.0,
+     "amount": 155718.68
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 2,
+     "unit_price": 3299.95,
+     "gst_rate": 40.0,
+     "amount": 6599.9
+    }
+   ],
+   "taxable_value": 287601.85,
+   "cgst": 19147.01,
+   "sgst": 19147.01,
+   "igst": 0.0,
+   "total": 325895.87
+  },
+  "INV-0066": {
+   "invoice_number": "V012-2026-0066",
+   "invoice_date": "2026-08-30",
+   "due_date": "2026-09-29",
+   "vendor_name": "Parmer LLC",
+   "vendor_gstin": "24QYFFD4893E6ZJ",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "279368618081",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 16,
+     "unit_price": 11289.64,
+     "gst_rate": 40.0,
+     "amount": 180634.24
+    }
+   ],
+   "taxable_value": 180634.24,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 72253.7,
+   "total": 252887.94
+  },
+  "INV-0067": {
+   "invoice_number": "V002-2026-0067",
+   "invoice_date": "2026-04-19",
+   "due_date": "2026-05-19",
+   "vendor_name": "Kapoor and Sons",
+   "vendor_gstin": "29GHQFA8386H8ZY",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "407473554860",
+   "line_items": [
+    {
+     "description": "Cleaning service",
+     "quantity": 17,
+     "unit_price": 5655.51,
+     "gst_rate": 5.0,
+     "amount": 96143.67
+    },
+    {
+     "description": "Training session",
+     "quantity": 17,
+     "unit_price": 7645.51,
+     "gst_rate": 5.0,
+     "amount": 129973.67
+    },
+    {
+     "description": "Security audit",
+     "quantity": 2,
+     "unit_price": 24964.88,
+     "gst_rate": 18.0,
+     "amount": 49929.76
+    },
+    {
+     "description": "Courier service",
+     "quantity": 14,
+     "unit_price": 17199.52,
+     "gst_rate": 18.0,
+     "amount": 240793.28
+    }
+   ],
+   "taxable_value": 516840.38,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 63636.01,
+   "total": 580476.39
+  },
+  "INV-0068": {
+   "invoice_number": "V015-2026-0068",
+   "invoice_date": "2026-06-10",
+   "due_date": "2026-07-10",
+   "vendor_name": "Memon, Pathak and Handa",
+   "vendor_gstin": "33WJMFU5787D4ZL",
+   "vendor_state": "Tamil Nadu",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "169684544463",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 15266.19,
+     "gst_rate": 18.0,
+     "amount": 167928.09
+    }
+   ],
+   "taxable_value": 167928.09,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 30227.06,
+   "total": 198155.15
+  },
+  "INV-0069": {
+   "invoice_number": "V010-2026-0069",
+   "invoice_date": "2026-07-26",
+   "due_date": "2026-08-25",
+   "vendor_name": "Kale LLC",
+   "vendor_gstin": "29EUFFN9166T8ZM",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "377150435753",
+   "line_items": [
+    {
+     "description": "Consulting hours",
+     "quantity": 18,
+     "unit_price": 17847.0,
+     "gst_rate": 40.0,
+     "amount": 321246.0
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 17,
+     "unit_price": 7478.21,
+     "gst_rate": 40.0,
+     "amount": 127129.57
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 14,
+     "unit_price": 2614.58,
+     "gst_rate": 5.0,
+     "amount": 36604.12
+    },
+    {
+     "description": "Network cable",
+     "quantity": 18,
+     "unit_price": 18062.87,
+     "gst_rate": 18.0,
+     "amount": 325131.66
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 15,
+     "unit_price": 22219.06,
+     "gst_rate": 18.0,
+     "amount": 333285.9
+    }
+   ],
+   "taxable_value": 1143397.25,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 299695.59,
+   "total": 1443092.84
+  },
+  "INV-0070": {
+   "invoice_number": "V007-2026-0070",
+   "invoice_date": "2026-05-04",
+   "due_date": "2026-06-03",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 4,
+     "unit_price": 7916.83,
+     "gst_rate": 18.0,
+     "amount": 31667.32
+    },
+    {
+     "description": "Training session",
+     "quantity": 12,
+     "unit_price": 23846.77,
+     "gst_rate": 18.0,
+     "amount": 286161.24
+    },
+    {
+     "description": "Office chair",
+     "quantity": 3,
+     "unit_price": 2416.94,
+     "gst_rate": 5.0,
+     "amount": 7250.82
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 14,
+     "unit_price": 2549.63,
+     "gst_rate": 18.0,
+     "amount": 35694.82
+    }
+   ],
+   "taxable_value": 360774.2,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 63996.75,
+   "total": 424770.95
+  },
+  "INV-0071": {
+   "invoice_number": "V009-2026-0071",
+   "invoice_date": "2026-09-19",
+   "due_date": "2026-10-19",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "LED monitor",
+     "quantity": 19,
+     "unit_price": 23922.12,
+     "gst_rate": 18.0,
+     "amount": 454520.28
+    }
+   ],
+   "taxable_value": 454520.28,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 81813.65,
+   "total": 536333.93
+  },
+  "INV-0072": {
+   "invoice_number": "V005-2026-0052",
+   "invoice_date": "2026-06-29",
+   "due_date": "2026-07-29",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 12,
+     "unit_price": 21859.14,
+     "gst_rate": 18.0,
+     "amount": 262309.68
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 2,
+     "unit_price": 24214.71,
+     "gst_rate": 18.0,
+     "amount": 48429.42
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 12,
+     "unit_price": 2724.47,
+     "gst_rate": 18.0,
+     "amount": 32693.64
+    },
+    {
+     "description": "Network cable",
+     "quantity": 5,
+     "unit_price": 16469.9,
+     "gst_rate": 5.0,
+     "amount": 82349.5
+    }
+   ],
+   "taxable_value": 425782.24,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 65935.37,
+   "total": 491717.61
+  },
+  "INV-0073": {
+   "invoice_number": "V006-2026-0073",
+   "invoice_date": "2026-08-22",
+   "due_date": "2026-09-21",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 9,
+     "unit_price": 14416.39,
+     "gst_rate": 18.0,
+     "amount": 129747.51
+    }
+   ],
+   "taxable_value": 129747.51,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 23354.55,
+   "total": 153102.06
+  },
+  "INV-0074": {
+   "invoice_number": "V013-2026-0074",
+   "invoice_date": "2026-10-07",
+   "due_date": "2026-11-06",
+   "vendor_name": "Lalla, Bassi and Sharaf",
+   "vendor_gstin": "27TKPCD5430H2ZD",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "903526763113",
+   "line_items": [
+    {
+     "description": "LED monitor",
+     "quantity": 20,
+     "unit_price": 16923.17,
+     "gst_rate": 5.0,
+     "amount": 338463.4
+    },
+    {
+     "description": "Security audit",
+     "quantity": 20,
+     "unit_price": 23237.74,
+     "gst_rate": 18.0,
+     "amount": 464754.8
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 1,
+     "unit_price": 4633.34,
+     "gst_rate": 18.0,
+     "amount": 4633.34
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 11,
+     "unit_price": 8872.93,
+     "gst_rate": 18.0,
+     "amount": 97602.23
+    },
+    {
+     "description": "Office chair",
+     "quantity": 19,
+     "unit_price": 16485.01,
+     "gst_rate": 18.0,
+     "amount": 313215.19
+    }
+   ],
+   "taxable_value": 1218668.96,
+   "cgst": 87680.09,
+   "sgst": 87680.09,
+   "igst": 0.0,
+   "total": 1394029.14
+  },
+  "INV-0075": {
+   "invoice_number": "V011-2026-0075",
+   "invoice_date": "2026-07-17",
+   "due_date": "2026-08-16",
+   "vendor_name": "Chanda Group",
+   "vendor_gstin": "27VXDFR4514N3Z0",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "475610548583",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 3,
+     "unit_price": 18690.88,
+     "gst_rate": 18.0,
+     "amount": 56072.64
+    }
+   ],
+   "taxable_value": 56072.64,
+   "cgst": 5046.54,
+   "sgst": 5046.54,
+   "igst": 0.0,
+   "total": 66165.72
+  },
+  "INV-0076": {
+   "invoice_number": "V003-2026-0076",
+   "invoice_date": "2026-06-09",
+   "due_date": "2026-07-09",
+   "vendor_name": "Chaudry, Chahal and Sami",
+   "vendor_gstin": "27YZFFN5423Y6Z4",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "199223237613",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 10,
+     "unit_price": 18081.66,
+     "gst_rate": 40.0,
+     "amount": 180816.6
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 20,
+     "unit_price": 2261.18,
+     "gst_rate": 18.0,
+     "amount": 45223.6
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 6,
+     "unit_price": 18897.73,
+     "gst_rate": 5.0,
+     "amount": 113386.38
+    }
+   ],
+   "taxable_value": 339426.58,
+   "cgst": 43068.11,
+   "sgst": 43068.11,
+   "igst": 0.0,
+   "total": 426061.6
+  },
+  "INV-0077": {
+   "invoice_number": "V007-2026-0077",
+   "invoice_date": "2026-07-11",
+   "due_date": "2026-08-10",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 20,
+     "unit_price": 11134.8,
+     "gst_rate": 18.0,
+     "amount": 222696.0
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 17,
+     "unit_price": 2978.37,
+     "gst_rate": 5.0,
+     "amount": 50632.29
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 10,
+     "unit_price": 17003.71,
+     "gst_rate": 18.0,
+     "amount": 170037.1
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 17,
+     "unit_price": 16728.24,
+     "gst_rate": 18.0,
+     "amount": 284380.08
+    }
+   ],
+   "taxable_value": 727745.47,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 124411.99,
+   "total": 852157.46
+  },
+  "INV-0078": {
+   "invoice_number": "V010-2026-0078",
+   "invoice_date": "2026-10-13",
+   "due_date": "2026-11-12",
+   "vendor_name": "Kale LLC",
+   "vendor_gstin": "29EUFFN9166T8ZM",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "377150435753",
+   "line_items": [
+    {
+     "description": "Network cable",
+     "quantity": 1,
+     "unit_price": 5229.91,
+     "gst_rate": 18.0,
+     "amount": 5229.91
+    }
+   ],
+   "taxable_value": 5229.91,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 941.38,
+   "total": 6171.29
+  },
+  "INV-0079": {
+   "invoice_number": "V005-2026-0079",
+   "invoice_date": "2026-04-19",
+   "due_date": "2026-05-19",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 11,
+     "unit_price": 3131.61,
+     "gst_rate": 18.0,
+     "amount": 34447.71
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 6,
+     "unit_price": 3360.26,
+     "gst_rate": 18.0,
+     "amount": 20161.56
+    },
+    {
+     "description": "Training session",
+     "quantity": 17,
+     "unit_price": 14034.28,
+     "gst_rate": 18.0,
+     "amount": 238582.76
+    }
+   ],
+   "taxable_value": 293192.03,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 52774.57,
+   "total": 345966.6
+  },
+  "INV-0080": {
+   "invoice_number": "V007-2026-0080",
+   "invoice_date": "2026-08-26",
+   "due_date": "2026-09-25",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 14,
+     "unit_price": 615.73,
+     "gst_rate": 18.0,
+     "amount": 8620.22
+    }
+   ],
+   "taxable_value": 8620.22,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 1551.64,
+   "total": 10171.86
+  },
+  "INV-0081": {
+   "invoice_number": "V007-2026-0081",
+   "invoice_date": "2026-07-11",
+   "due_date": "2026-08-10",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Consulting hours",
+     "quantity": 13,
+     "unit_price": 17781.05,
+     "gst_rate": 18.0,
+     "amount": 231153.65
+    },
+    {
+     "description": "Software licence",
+     "quantity": 4,
+     "unit_price": 10215.05,
+     "gst_rate": 18.0,
+     "amount": 40860.2
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 20,
+     "unit_price": 11583.41,
+     "gst_rate": 18.0,
+     "amount": 231668.2
+    },
+    {
+     "description": "Office chair",
+     "quantity": 3,
+     "unit_price": 11002.29,
+     "gst_rate": 18.0,
+     "amount": 33006.87
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 14,
+     "unit_price": 14783.45,
+     "gst_rate": 5.0,
+     "amount": 206968.3
+    }
+   ],
+   "taxable_value": 743657.22,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 106952.42,
+   "total": 850609.64
+  },
+  "INV-0082": {
+   "invoice_number": "V014-2026-0082",
+   "invoice_date": "2026-06-29",
+   "due_date": "2026-07-29",
+   "vendor_name": "Dash, Radhakrishnan and Brar",
+   "vendor_gstin": "19CYRCE7824Q7ZY",
+   "vendor_state": "West Bengal",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "336070141120",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 11,
+     "unit_price": 5656.07,
+     "gst_rate": 18.0,
+     "amount": 62216.77
+    },
+    {
+     "description": "Office chair",
+     "quantity": 3,
+     "unit_price": 12835.51,
+     "gst_rate": 40.0,
+     "amount": 38506.53
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 17,
+     "unit_price": 4968.51,
+     "gst_rate": 18.0,
+     "amount": 84464.67
+    }
+   ],
+   "taxable_value": 185187.97,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 41805.27,
+   "total": 226993.24
+  },
+  "INV-0083": {
+   "invoice_number": "V012-2026-0083",
+   "invoice_date": "2026-05-16",
+   "due_date": "2026-06-15",
+   "vendor_name": "Parmer LLC",
+   "vendor_gstin": "24QYFFD4893E6ZJ",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "279368618081",
+   "line_items": [
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 8,
+     "unit_price": 2704.69,
+     "gst_rate": 18.0,
+     "amount": 21637.52
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 6,
+     "unit_price": 15119.61,
+     "gst_rate": 5.0,
+     "amount": 90717.66
+    }
+   ],
+   "taxable_value": 112355.18,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 8430.64,
+   "total": 120785.82
+  },
+  "INV-0084": {
+   "invoice_number": "V013-2026-0084",
+   "invoice_date": "2026-09-09",
+   "due_date": "2026-10-09",
+   "vendor_name": "Lalla, Bassi and Sharaf",
+   "vendor_gstin": "27TKPCD5430H2ZD",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "903526763113",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 15,
+     "unit_price": 18897.98,
+     "gst_rate": 40.0,
+     "amount": 283469.7
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 15,
+     "unit_price": 17076.17,
+     "gst_rate": 40.0,
+     "amount": 256142.55
+    },
+    {
+     "description": "Training session",
+     "quantity": 11,
+     "unit_price": 21626.53,
+     "gst_rate": 18.0,
+     "amount": 237891.83
+    },
+    {
+     "description": "Courier service",
+     "quantity": 5,
+     "unit_price": 11078.11,
+     "gst_rate": 18.0,
+     "amount": 55390.55
+    }
+   ],
+   "taxable_value": 832894.63,
+   "cgst": 134317.86,
+   "sgst": 134317.86,
+   "igst": 0.0,
+   "total": 1101902.89
+  },
+  "INV-0085": {
+   "invoice_number": "V005-2026-0085",
+   "invoice_date": "2026-07-25",
+   "due_date": "2026-08-24",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 2,
+     "unit_price": 8895.76,
+     "gst_rate": 18.0,
+     "amount": 17791.52
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 15,
+     "unit_price": 11380.06,
+     "gst_rate": 18.0,
+     "amount": 170700.9
+    },
+    {
+     "description": "Security audit",
+     "quantity": 10,
+     "unit_price": 2056.77,
+     "gst_rate": 5.0,
+     "amount": 20567.7
+    },
+    {
+     "description": "Consulting hours",
+     "quantity": 20,
+     "unit_price": 14912.88,
+     "gst_rate": 18.0,
+     "amount": 298257.6
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 19,
+     "unit_price": 13924.76,
+     "gst_rate": 5.0,
+     "amount": 264570.44
+    }
+   ],
+   "taxable_value": 771888.16,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 101871.91,
+   "total": 873760.07
+  },
+  "INV-0086": {
+   "invoice_number": "V015-2026-0086",
+   "invoice_date": "2026-07-03",
+   "due_date": "2026-08-02",
+   "vendor_name": "Memon, Pathak and Handa",
+   "vendor_gstin": "33WJMFU5787D4ZL",
+   "vendor_state": "Tamil Nadu",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "169684544463",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 7,
+     "unit_price": 8139.94,
+     "gst_rate": 40.0,
+     "amount": 56979.58
+    },
+    {
+     "description": "Courier service",
+     "quantity": 5,
+     "unit_price": 23949.4,
+     "gst_rate": 5.0,
+     "amount": 119747.0
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 24562.28,
+     "gst_rate": 40.0,
+     "amount": 270185.08
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 6,
+     "unit_price": 1122.68,
+     "gst_rate": 18.0,
+     "amount": 6736.08
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 15,
+     "unit_price": 13173.1,
+     "gst_rate": 18.0,
+     "amount": 197596.5
+    }
+   ],
+   "taxable_value": 651244.24,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 173633.08,
+   "total": 824877.32
+  },
+  "INV-0087": {
+   "invoice_number": "V006-2026-0087",
+   "invoice_date": "2026-06-12",
+   "due_date": "2026-07-12",
+   "vendor_name": "Bala, Issac and Saini",
+   "vendor_gstin": "09FLLCV4192R4ZD",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "607507949295",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 13,
+     "unit_price": 10307.92,
+     "gst_rate": 40.0,
+     "amount": 134002.96
+    },
+    {
+     "description": "Training session",
+     "quantity": 2,
+     "unit_price": 19762.29,
+     "gst_rate": 18.0,
+     "amount": 39524.58
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 3,
+     "unit_price": 8342.82,
+     "gst_rate": 18.0,
+     "amount": 25028.46
+    }
+   ],
+   "taxable_value": 198556.0,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 65220.73,
+   "total": 263776.73
+  },
+  "INV-0088": {
+   "invoice_number": "V005-2026-0088",
+   "invoice_date": "2027-01-20",
+   "due_date": "2027-02-19",
+   "vendor_name": "Kaul PLC",
+   "vendor_gstin": "09SGWCB3413D7ZO",
+   "vendor_state": "Uttar Pradesh",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "599410093881",
+   "line_items": [
+    {
+     "description": "Cleaning service",
+     "quantity": 5,
+     "unit_price": 8434.05,
+     "gst_rate": 18.0,
+     "amount": 42170.25
+    },
+    {
+     "description": "Training session",
+     "quantity": 12,
+     "unit_price": 7859.26,
+     "gst_rate": 18.0,
+     "amount": 94311.12
+    },
+    {
+     "description": "Office chair",
+     "quantity": 5,
+     "unit_price": 14936.77,
+     "gst_rate": 18.0,
+     "amount": 74683.85
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 18,
+     "unit_price": 9510.48,
+     "gst_rate": 18.0,
+     "amount": 171188.64
+    },
+    {
+     "description": "Security audit",
+     "quantity": 5,
+     "unit_price": 16802.39,
+     "gst_rate": 40.0,
+     "amount": 84011.95
+    }
+   ],
+   "taxable_value": 466365.81,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 102428.47,
+   "total": 568794.28
+  },
+  "INV-0089": {
+   "invoice_number": "V009-2026-0089",
+   "invoice_date": "2026-06-15",
+   "due_date": "2026-07-15",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Printer paper (box)",
+     "quantity": 1,
+     "unit_price": 9160.55,
+     "gst_rate": 18.0,
+     "amount": 9160.55
+    },
+    {
+     "description": "Courier service",
+     "quantity": 11,
+     "unit_price": 23699.56,
+     "gst_rate": 18.0,
+     "amount": 260695.16
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 8,
+     "unit_price": 24999.42,
+     "gst_rate": 5.0,
+     "amount": 199995.36
+    }
+   ],
+   "taxable_value": 469851.07,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 58573.8,
+   "total": 528424.87
+  },
+  "INV-0090": {
+   "invoice_number": "V014-2026-0090",
+   "invoice_date": "2026-04-10",
+   "due_date": "2026-05-10",
+   "vendor_name": "Dash, Radhakrishnan and Brar",
+   "vendor_gstin": "19CYRCE7824Q7ZY",
+   "vendor_state": "West Bengal",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "336070141120",
+   "line_items": [
+    {
+     "description": "Security audit",
+     "quantity": 17,
+     "unit_price": 19306.24,
+     "gst_rate": 40.0,
+     "amount": 328206.08
+    }
+   ],
+   "taxable_value": 328206.08,
+   "cgst": 65641.21,
+   "sgst": 65641.21,
+   "igst": 0.0,
+   "total": 459488.5
+  },
+  "INV-0091": {
+   "invoice_number": "V011-2026-0091",
+   "invoice_date": "2026-07-03",
+   "due_date": "2026-08-02",
+   "vendor_name": "Chanda Group",
+   "vendor_gstin": "27VXDFR4514N3Z0",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "101948728483",
+   "line_items": [
+    {
+     "description": "Consulting hours",
+     "quantity": 20,
+     "unit_price": 3406.57,
+     "gst_rate": 18.0,
+     "amount": 68131.4
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 6,
+     "unit_price": 4644.02,
+     "gst_rate": 40.0,
+     "amount": 27864.12
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 6,
+     "unit_price": 18071.4,
+     "gst_rate": 18.0,
+     "amount": 108428.4
+    }
+   ],
+   "taxable_value": 204423.92,
+   "cgst": 21817.57,
+   "sgst": 21463.21,
+   "igst": 0.0,
+   "total": 247704.7
+  },
+  "INV-0092": {
+   "invoice_number": "V004-2026-0092",
+   "invoice_date": "2026-08-07",
+   "due_date": "2026-09-06",
+   "vendor_name": "Balan Inc",
+   "vendor_gstin": "36DLLFI0781M2Z6",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "424493543665",
+   "line_items": [
+    {
+     "description": "Air conditioner service",
+     "quantity": 20,
+     "unit_price": 7230.46,
+     "gst_rate": 18.0,
+     "amount": 144609.2
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 8,
+     "unit_price": 13420.18,
+     "gst_rate": 18.0,
+     "amount": 107361.44
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 7,
+     "unit_price": 9290.85,
+     "gst_rate": 18.0,
+     "amount": 65035.95
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 15,
+     "unit_price": 19270.55,
+     "gst_rate": 18.0,
+     "amount": 289058.25
+    }
+   ],
+   "taxable_value": 606064.84,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 109091.67,
+   "total": 715156.51
+  },
+  "INV-0093": {
+   "invoice_number": "V009-2026-0093",
+   "invoice_date": "2026-06-09",
+   "due_date": "2026-07-09",
+   "vendor_name": "Sami, Oak and Mall",
+   "vendor_gstin": "24XSNFM5328P2Z0",
+   "vendor_state": "Gujarat",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "154785667210",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 6,
+     "unit_price": 20449.75,
+     "gst_rate": 40.0,
+     "amount": 122698.5
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 5,
+     "unit_price": 21844.1,
+     "gst_rate": 18.0,
+     "amount": 109220.5
+    },
+    {
+     "description": "Office chair",
+     "quantity": 12,
+     "unit_price": 13930.34,
+     "gst_rate": 40.0,
+     "amount": 167164.08
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 4,
+     "unit_price": 7233.82,
+     "gst_rate": 18.0,
+     "amount": 28935.28
+    }
+   ],
+   "taxable_value": 428018.36,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 140813.07,
+   "total": 568831.43
+  },
+  "INV-0094": {
+   "invoice_number": "V008-2026-0094",
+   "invoice_date": "2026-05-08",
+   "due_date": "2026-06-07",
+   "vendor_name": "Ahuja-Dutta",
+   "vendor_gstin": "29GSWPG7672I3ZL",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "917103043320",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 5,
+     "unit_price": 20801.51,
+     "gst_rate": 18.0,
+     "amount": 104007.55
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 15,
+     "unit_price": 22133.05,
+     "gst_rate": 18.0,
+     "amount": 331995.75
+    },
+    {
+     "description": "Software licence",
+     "quantity": 2,
+     "unit_price": 10001.88,
+     "gst_rate": 18.0,
+     "amount": 20003.76
+    },
+    {
+     "description": "Software licence",
+     "quantity": 13,
+     "unit_price": 24863.95,
+     "gst_rate": 18.0,
+     "amount": 323231.35
+    },
+    {
+     "description": "Office chair",
+     "quantity": 1,
+     "unit_price": 8069.32,
+     "gst_rate": 18.0,
+     "amount": 8069.32
+    }
+   ],
+   "taxable_value": 787307.73,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 141715.39,
+   "total": 929023.12
+  },
+  "INV-0095": {
+   "invoice_number": "V003-2026-0095",
+   "invoice_date": "2026-10-12",
+   "due_date": "2026-11-11",
+   "vendor_name": "Chaudry, Chahal and Sami",
+   "vendor_gstin": "27YZFFN5423Y6ZX",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "199223237613",
+   "line_items": [
+    {
+     "description": "Courier service",
+     "quantity": 10,
+     "unit_price": 22947.29,
+     "gst_rate": 18.0,
+     "amount": 229472.9
+    }
+   ],
+   "taxable_value": 229472.9,
+   "cgst": 20652.56,
+   "sgst": 20652.56,
+   "igst": 0.0,
+   "total": 270778.02
+  },
+  "INV-0096": {
+   "invoice_number": "V008-2026-0096",
+   "invoice_date": "2026-04-17",
+   "due_date": "2026-05-17",
+   "vendor_name": "Ahuja-Dutta",
+   "vendor_gstin": "29GSWPG7672I3ZL",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "917103043320",
+   "line_items": [
+    {
+     "description": "Laptop stand",
+     "quantity": 1,
+     "unit_price": 22660.56,
+     "gst_rate": 18.0,
+     "amount": 22660.56
+    },
+    {
+     "description": "LED monitor",
+     "quantity": 7,
+     "unit_price": 20898.83,
+     "gst_rate": 40.0,
+     "amount": 146291.81
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 17,
+     "unit_price": 10667.88,
+     "gst_rate": 18.0,
+     "amount": 181353.96
+    },
+    {
+     "description": "Laptop stand",
+     "quantity": 8,
+     "unit_price": 7633.61,
+     "gst_rate": 18.0,
+     "amount": 61068.88
+    },
+    {
+     "description": "Cleaning service",
+     "quantity": 14,
+     "unit_price": 16027.95,
+     "gst_rate": 18.0,
+     "amount": 224391.3
+    }
+   ],
+   "taxable_value": 635766.51,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 146622.17,
+   "total": 782388.68
+  },
+  "INV-0097": {
+   "invoice_number": "V002-2026-0097",
+   "invoice_date": "2026-08-13",
+   "due_date": "2026-09-12",
+   "vendor_name": "Kapoor and Sons",
+   "vendor_gstin": "29GHQFA8386H8ZP",
+   "vendor_state": "Karnataka",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "407473554860",
+   "line_items": [
+    {
+     "description": "Training session",
+     "quantity": 20,
+     "unit_price": 13470.94,
+     "gst_rate": 40.0,
+     "amount": 269418.8
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 19,
+     "unit_price": 6162.16,
+     "gst_rate": 18.0,
+     "amount": 117081.04
+    },
+    {
+     "description": "Software licence",
+     "quantity": 14,
+     "unit_price": 188.87,
+     "gst_rate": 18.0,
+     "amount": 2644.18
+    },
+    {
+     "description": "Training session",
+     "quantity": 19,
+     "unit_price": 10501.7,
+     "gst_rate": 5.0,
+     "amount": 199532.3
+    }
+   ],
+   "taxable_value": 588676.32,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 139294.67,
+   "total": 727970.99
+  },
+  "INV-0098": {
+   "invoice_number": "V002-2026-0098",
+   "invoice_date": "2026-05-05",
+   "due_date": "2026-06-04",
+   "vendor_name": "Rai LLC",
+   "vendor_gstin": "27LRKFF7722C8Z1",
+   "vendor_state": "Maharashtra",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "422281391379",
+   "line_items": [
+    {
+     "description": "LED monitor",
+     "quantity": 18,
+     "unit_price": 12757.09,
+     "gst_rate": 40.0,
+     "amount": 229627.62
+    },
+    {
+     "description": "Courier service",
+     "quantity": 1,
+     "unit_price": 9852.78,
+     "gst_rate": 5.0,
+     "amount": 9852.78
+    },
+    {
+     "description": "Cloud hosting (monthly)",
+     "quantity": 13,
+     "unit_price": 24528.83,
+     "gst_rate": 5.0,
+     "amount": 318874.79
+    },
+    {
+     "description": "Software licence",
+     "quantity": 12,
+     "unit_price": 19744.72,
+     "gst_rate": 18.0,
+     "amount": 236936.64
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 4,
+     "unit_price": 19321.81,
+     "gst_rate": 18.0,
+     "amount": 77287.24
+    }
+   ],
+   "taxable_value": 872579.07,
+   "cgst": 82423.86,
+   "sgst": 82423.86,
+   "igst": 0.0,
+   "total": 1037426.79
+  },
+  "INV-0099": {
+   "invoice_number": "V004-2026-0099",
+   "invoice_date": "2026-08-10",
+   "due_date": "2026-09-09",
+   "vendor_name": "Balan Inc",
+   "vendor_gstin": "36DLLFI0781M2Z6",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "424493543665",
+   "line_items": [
+    {
+     "description": "Software licence",
+     "quantity": 7,
+     "unit_price": 22161.89,
+     "gst_rate": 18.0,
+     "amount": 155133.23
+    }
+   ],
+   "taxable_value": 155133.23,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 27923.98,
+   "total": 183057.21
+  },
+  "INV-0100": {
+   "invoice_number": "V007-2026-0100",
+   "invoice_date": "2026-09-25",
+   "due_date": "2026-10-25",
+   "vendor_name": "Sen PLC",
+   "vendor_gstin": "36IUWFH5030Z6ZN",
+   "vendor_state": "Telangana",
+   "buyer_name": "DocSentinel Demo Pvt Ltd",
+   "buyer_gstin": "27AABCD1234E1Z8",
+   "place_of_supply": "Maharashtra",
+   "bank_account": "393780765787",
+   "line_items": [
+    {
+     "description": "Stationery kit",
+     "quantity": 16,
+     "unit_price": 6444.85,
+     "gst_rate": 18.0,
+     "amount": 103117.6
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 10,
+     "unit_price": 9020.81,
+     "gst_rate": 5.0,
+     "amount": 90208.1
+    },
+    {
+     "description": "Stationery kit",
+     "quantity": 11,
+     "unit_price": 6939.43,
+     "gst_rate": 18.0,
+     "amount": 76333.73
+    },
+    {
+     "description": "Air conditioner service",
+     "quantity": 14,
+     "unit_price": 22253.74,
+     "gst_rate": 18.0,
+     "amount": 311552.36
+    },
+    {
+     "description": "Printer paper (box)",
+     "quantity": 13,
+     "unit_price": 8575.06,
+     "gst_rate": 18.0,
+     "amount": 111475.78
+    }
+   ],
+   "taxable_value": 692687.57,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 112956.71,
+   "total": 805644.28
+  }
+ }
+}
